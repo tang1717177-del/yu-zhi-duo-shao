@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>渝知多少 · YUNI QUIZ</title>
+<script>window.LA=window.LA||{init:function(){}};</script>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3S80N5IJSxA1ZNht",ck:"3S80N5IJSxA1ZNht"})</script>
+<style>
+:root{
+--purple:#666BCE; --blue:#18B7F6; --sky:#D7EEF6;
+--ink:#1d2440; --muted:#66708c; --card:rgba(255,255,255,.86);
+--line:rgba(102,107,206,.16); --good:#0d9d74; --good-bg:#e7f8f1;
+--bad:#e05260; --bad-bg:#fdeef0; --radius:22px;
+--shadow:0 18px 50px rgba(80,100,190,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0; color:var(--ink);
+font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+background:
+radial-gradient(720px 520px at 12% -6%, rgba(198,190,255,.75), transparent 65%),
+radial-gradient(820px 600px at 92% 8%, rgba(178,226,255,.8), transparent 65%),
+radial-gradient(900px 700px at 50% 108%, rgba(186,242,222,.85), transparent 65%),
+linear-gradient(165deg,#efeaff 0%,#e6f2ff 45%,#e2f7ef 100%);
+min-height:100dvh;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:var(--purple)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 20px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;box-shadow:0 6px 18px rgba(24,183,246,.25);flex:none}
+.brand b{font-size:19px;letter-spacing:.04em;display:block;line-height:1.15}
+.brand span{font-size:11px;letter-spacing:.32em;color:var(--muted)}
+.pill{flex:none;background:rgba(255,255,255,.75);border:1px solid var(--line);color:var(--muted);
+font-size:12.5px;padding:7px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.sound-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.75);
+border:1px solid var(--line);color:#4c54b8;font-size:12.5px;font-weight:700;
+padding:7px 13px;border-radius:999px;backdrop-filter:blur(6px);transition:border-color .15s,color .15s}
+.sound-btn:hover{border-color:var(--blue)}
+.sound-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sound-btn .ic-off{display:none}
+.sound-btn[aria-pressed="false"]{color:var(--muted)}
+.sound-btn[aria-pressed="false"] .ic-on{display:none}
+.sound-btn[aria-pressed="false"] .ic-off{display:block}
+@media(max-width:430px){
+.pill{font-size:11.5px;padding:6px 10px}
+.sound-btn{font-size:11.5px;padding:6px 10px}
+.brand .logo{width:38px;height:38px}
+.brand b{font-size:17px}
+}
+@media(max-width:355px){.pill{display:none}}
+.view{display:none}
+.view.active{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:34px 0 8px}
+.orbit{position:relative;width:min(300px,72vw);aspect-ratio:1;margin:6px auto 30px}
+.orbit .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(102,107,206,.4);animation:spin 46s linear infinite}
+.orbit .ring i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--blue)}
+.orbit .ring i:nth-child(1){top:12%;left:6%}
+.orbit .ring i:nth-child(2){bottom:16%;right:2%;width:8px;height:8px;background:var(--purple)}
+.orbit .core{position:absolute;inset:13%;border-radius:50%;background:#fff;display:grid;place-items:center;
+box-shadow:0 24px 60px rgba(24,140,230,.28),inset 0 0 0 2px rgba(24,183,246,.35)}
+.orbit .star{position:absolute;color:#7fb6e8;font-size:20px;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.tag{display:inline-block;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:999px;
+padding:6px 16px;font-size:13.5px;color:#5560a8}
+h1{font-size:clamp(40px,9vw,64px);line-height:1.16;margin:18px 0 14px;font-weight:800;letter-spacing:.01em}
+h1 .grad{background:linear-gradient(92deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(15px,3.6vw,18px);line-height:1.75;margin:0 auto 6px;max-width:520px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{border:none;border-radius:999px;padding:16px 38px;font-size:17px;font-weight:700;transition:transform .18s ease,box-shadow .18s ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(92deg,var(--purple),var(--blue));color:#fff;box-shadow:0 14px 32px rgba(70,110,230,.38)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(70,110,230,.45)}
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:0 10px 26px rgba(90,110,190,.16)}
+.btn-ghost:hover{transform:translateY(-2px)}
+.meta{margin-top:26px;color:var(--muted);font-size:13.5px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.meta i{font-style:normal;opacity:.5}
+.swatches{display:flex;gap:10px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.swatch{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);border:1px solid var(--line);
+border-radius:999px;padding:6px 14px 6px 7px;font-size:12.5px;color:var(--muted)}
+.swatch i{width:18px;height:18px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.06)}
+
+/* ---------- cards / quiz ---------- */
+.card{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);
+box-shadow:var(--shadow);backdrop-filter:blur(10px);padding:26px clamp(18px,4.5vw,36px)}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.qcount{font-weight:800;font-size:17px}
+.qcount small{color:var(--muted);font-weight:500}
+.timer{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.7);
+border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.progress{height:9px;border-radius:99px;background:rgba(102,107,206,.14);overflow:hidden;margin-bottom:20px}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--purple),var(--blue));transition:width .45s ease}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:#eef0ff;color:#4c54b8}
+.chip.diff-入门{background:#e7f8f1;color:#0b7d5c}
+.chip.diff-进阶{background:#e6f4ff;color:#0b6fa8}
+.chip.diff-骨灰{background:#f1eaff;color:#6a3fc0}
+.qtext{font-size:clamp(20px,4.6vw,26px);font-weight:800;line-height:1.5;margin:0 0 22px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:#fff;border:2px solid var(--line);
+border-radius:16px;padding:15px 18px;font-size:16.5px;color:var(--ink);transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-1px)}
+.opt .key{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sky);color:#2b6ea8;
+display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .key{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .key{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.feedback{display:none;margin-top:20px;border-radius:16px;padding:16px 18px;line-height:1.75;font-size:15px}
+.feedback.show{display:block;animation:fade .35s ease both}
+.feedback.ok{background:var(--good-bg)}
+.feedback.no{background:var(--bad-bg)}
+.feedback b.head{display:block;font-size:16.5px;margin-bottom:4px}
+.feedback .src{font-size:13px;color:var(--muted);margin-top:6px}
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.score-now{color:var(--muted);font-size:14px}
+.quiz-nav{display:flex;gap:10px;align-items:center;margin-left:auto}
+.quiz-nav .btn{padding:14px 26px;font-size:16px}
+.btn-prev:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-prev:disabled:hover{transform:none}
+.btn-prev:focus-visible,.btn-next:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn-next{display:none}
+.btn-next.show{display:inline-block}
+@media(max-width:560px){
+.score-now{flex:1 1 100%}
+.quiz-nav{flex:1 1 100%;margin-left:0;justify-content:space-between}
+.quiz-nav .btn{flex:0 1 calc(50% - 5px);padding:14px 8px;white-space:nowrap}
+}
+
+/* ---------- result ---------- */
+.result-hero{text-align:center}
+.score-ring{width:168px;height:168px;margin:4px auto 16px;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.score-ring .num b{font-size:46px;line-height:1}
+.score-ring .num span{color:var(--muted);font-size:13.5px;margin-top:5px}
+.level{font-size:clamp(26px,6vw,36px);font-weight:800;margin:6px 0 8px;
+background:linear-gradient(92deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.level-words{color:var(--muted);line-height:1.8;max-width:520px;margin:0 auto 8px;font-size:15.5px}
+.stat-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0 4px}
+.stat{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:12px 22px;min-width:108px}
+.stat b{display:block;font-size:21px}
+.stat span{font-size:12.5px;color:var(--muted)}
+h2.sec{font-size:20px;margin:34px 0 14px}
+.bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 52px;align-items:center;gap:12px;font-size:14.5px}
+.bar-track{height:10px;border-radius:99px;background:rgba(102,107,206,.13);overflow:hidden}
+.bar-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--purple),var(--blue))}
+.bar-row .n{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.review{display:grid;gap:14px}
+.rev{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:16px 18px;line-height:1.75;font-size:15px}
+.rev .rq{font-weight:800;margin-bottom:6px}
+.rev .mine{color:var(--bad)}
+.rev .right{color:var(--good);font-weight:700}
+.rev .why{color:#454e6e}
+.rev .src{font-size:13px;color:var(--muted)}
+.allright{text-align:center;color:var(--muted);padding:14px 0 2px;line-height:1.8}
+.result-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;
+font-size:14.5px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(35,42,80,.42);backdrop-filter:blur(4px);
+display:none;place-items:end center;z-index:50;padding:0}
+.modal.open{display:grid}
+.sheet{background:#fbfcff;width:100%;max-width:640px;max-height:88dvh;overflow:auto;
+border-radius:26px 26px 0 0;padding:26px clamp(20px,5vw,36px) calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+animation:up.35s ease both}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:640px){.modal{place-items:center;padding:20px}.sheet{border-radius:26px}}
+.sheet h2{margin:0 0 6px;font-size:24px}
+.sheet p,.sheet li{line-height:1.85;color:#3d4666;font-size:15.5px}
+.sheet ul{padding-left:20px;margin:8px 0}
+.levels{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:15px}
+.levels td{padding:9px 6px;border-bottom:1px dashed var(--line)}
+.levels td:first-child{color:var(--muted);white-space:nowrap;width:92px;font-variant-numeric:tabular-nums}
+.levels td:last-child{font-weight:700}
+.sheet .close-row{display:flex;justify-content:center;margin-top:22px}
+
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9;padding:0 8px}
+footer .fishline{color:#8fb8dd;letter-spacing:.5em;margin-bottom:8px}
+/* ---------- level ladder / gameplay ---------- */
+.ladder{margin-top:44px;text-align:left}
+.ladder h2{font-size:22px;margin:0 0 6px;text-align:center}
+.ladder .lad-sub{text-align:center;color:var(--muted);font-size:14.5px;margin:0 0 18px;line-height:1.7}
+.lad-grid{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:12px}
+@media(min-width:640px){.lad-grid{grid-template-columns:repeat(3,1fr)}}
+.lad{border-radius:18px;padding:16px 16px 14px;color:#fff;position:relative;overflow:hidden;min-height:138px;
+display:flex;flex-direction:column;box-shadow:0 12px 28px rgba(70,100,200,.20)}
+.lad .fish{position:absolute;top:14px;right:14px;height:auto;opacity:.95}
+.lad-1 .fish{width:26px}.lad-2 .fish{width:28px}.lad-3 .fish{width:30px}
+.lad-4 .fish{width:32px}.lad-5 .fish{width:34px}.lad-6 .fish{width:36px}
+.lad .lv{font-size:12px;font-weight:800;letter-spacing:.14em;line-height:1.2;opacity:.85;
+min-height:30px;display:flex;align-items:flex-start;padding-right:52px}
+.lad .t{font-size:17.5px;font-weight:800;line-height:1.4;letter-spacing:.01em;margin:2px 0 4px;
+min-height:2.8em;display:flex;align-items:flex-end;overflow-wrap:break-word}
+.lad .need{font-size:12.5px;line-height:1.4;opacity:.88;margin-top:auto}
+@media(min-width:640px){.lad{min-height:118px}.lad .t{min-height:1.4em}}
+.lad-1{background:linear-gradient(150deg,#bfe6f7,#8fd0f2);color:#1d4a6b}
+.lad-2{background:linear-gradient(150deg,#8fd0f2,#4db3ec)}
+.lad-3{background:linear-gradient(150deg,#4db3ec,#2f8fe0)}
+.lad-4{background:linear-gradient(150deg,#5b7fe0,#666BCE)}
+.lad-5{background:linear-gradient(150deg,#666BCE,#4c54b8)}
+.lad-6{background:linear-gradient(150deg,#3d4396,#232a6e)}
+.live-bar{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 18px}
+.live{font-size:13.5px;font-weight:700;border-radius:999px;padding:7px 14px;background:#eef0ff;color:#4c54b8}
+.live.streak{background:#fff3e2;color:#a35b00}
+.live.next{background:#e7f8f1;color:#0b7d5c}
+.badge{width:104px;height:104px;margin:2px auto 10px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;
+background:linear-gradient(150deg,var(--purple),var(--blue));box-shadow:0 16px 36px rgba(70,110,230,.40);border:4px solid #fff}
+.badge b{font-size:27px;line-height:1.1;display:block}
+.badge span{font-size:11px;letter-spacing:.2em;opacity:.9}
+.lv-progress{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:520px;margin:18px auto 6px}
+.lv-seg{height:12px;border-radius:99px;background:rgba(102,107,206,.15)}
+.lv-seg.on{background:linear-gradient(90deg,var(--purple),var(--blue))}
+.lv-labels{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:520px;margin:0 auto;font-size:11.5px;color:var(--muted)}
+.lv-labels span{text-align:center}
+.lv-labels span.cur{color:#4c54b8;font-weight:800}
+.next-hint{text-align:center;font-size:15.5px;font-weight:700;color:#0b7d5c;margin:14px auto 0;max-width:520px;line-height:1.7}
+.session-best{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
+
+/* ---------- 圣诞 / 跨年氛围 ---------- */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2}
+.festive{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14px;font-weight:700;color:#4c54b8;box-shadow:0 8px 22px rgba(90,110,190,.14)}
+.festive .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:14px 0 0 #ffd97a,28px 0 0 var(--purple);margin-right:28px;animation:twinkle 2.4s ease-in-out infinite}
+.vote-card{margin:26px auto 0;max-width:640px;text-align:left;display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,rgba(102,107,206,.14),rgba(24,183,246,.14));border:1px solid rgba(102,107,206,.25);border-radius:20px;padding:16px 20px}
+.vote-card .v-ic{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--purple);box-shadow:0 8px 20px rgba(90,110,190,.18)}
+.vote-card b{display:block;font-size:16px;margin-bottom:3px}
+.vote-card p{margin:0;color:#454e6e;font-size:14px;line-height:1.65}
+.quote-end{margin:36px auto 0;max-width:600px;text-align:center;padding:24px 20px 6px;border-top:1px dashed var(--line)}
+.quote-end .q-mark{color:var(--blue);font-size:22px;letter-spacing:.4em}
+.quote-end blockquote{margin:10px 0 8px;font-size:clamp(18px,4.4vw,22px);font-weight:800;line-height:1.65;color:#3d4396}
+.quote-end cite{font-style:normal;color:var(--muted);font-size:13.5px}
+.burst{position:fixed;pointer-events:none;z-index:70;font-size:15px;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+<header class="topbar">
+<div class="brand">
+<span class="logo" aria-hidden="true">
+<svg width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M6 24c6-8 14-12 22-12 6 0 10 3 12 5l-4 7 4 7c-2 2-6 5-12 5-8 0-16-4-22-12Z" stroke="#18B7F6" stroke-width="3" stroke-linejoin="round"/><circle cx="17" cy="21" r="2.4" fill="#666BCE"/></svg>
+</span>
+<span><b>渝知多少</b><span>YUNI QUIZ</span></span>
+</div>
+<div class="top-actions">
+<span class="pill">非官方粉丝项目</span>
+<button class="sound-btn" id="btn-sound" type="button" aria-pressed="true" aria-label="音效已开启，点击关闭" title="关闭音效">
+<svg class="ic-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+<svg class="ic-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+<span id="sound-label">音效开</span>
+</button>
+</div>
+</header>
+
+<!-- HOME -->
+<main id="view-home" class="view active">
+<section class="hero">
+<div class="orbit" aria-hidden="true">
+<span class="star" style="top:2%;left:-4%">✦</span>
+<span class="star" style="top:16%;right:-7%;animation-delay:.8s">✦</span>
+<span class="star" style="bottom:4%;left:-8%;font-size:15px;animation-delay:1.6s">✦</span>
+<span class="star" style="bottom:18%;right:-3%;font-size:14px;animation-delay:2.2s">✦</span>
+<div class="ring"><i></i><i></i></div>
+<div class="core">
+<svg width="62%" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+<path d="M14 45c14-19 33-28 52-28 14 0 24 7 29 12l-9 16 9 16c-5 5-15 12-29 12-19 0-38-9-52-28Z" stroke="#18B7F6" stroke-width="5" stroke-linejoin="round"/>
+<path d="M95 29l14-9v50L95 61" stroke="#18B7F6" stroke-width="5" stroke-linejoin="round" fill="none"/>
+<circle cx="40" cy="39" r="4.5" fill="#666BCE"/>
+<circle cx="52" cy="24" r="2.6" fill="#9fd8f5"/><circle cx="60" cy="16" r="2" fill="#c3b8f2"/>
+</svg>
+</div>
+</div>
+<span class="tag">星渝色 · 24 道题 · 题库 <span class="bank-count">…</span> 题</span>
+<h1>关于梓渝，<br><span class="grad">你知多少？</span></h1>
+<p class="sub">24 道题，不是考试。是把那些舞台、歌曲和日常，重新过一遍。</p>
+<div><span class="festive"><span class="dot" aria-hidden="true"></span>圣诞快乐，跨年也一起游向新一年 ✦</span></div>
+<div class="cta">
+<button class="btn btn-primary" id="btn-start">开始挑战 →</button>
+<button class="btn btn-ghost" id="btn-how">看看怎么玩</button>
+</div>
+<div class="meta"><span>6 大类各抽 4 题</span><i>·</i><span>随机抽取</span><i>·</i><span>约 3 分钟</span><i>·</i><span>无需注册</span></div>
+<div class="swatches" aria-label="星渝色三色">
+<span class="swatch"><i style="background:#666BCE"></i>幻海紫 #666BCE</span>
+<span class="swatch"><i style="background:#18B7F6"></i>梦想蓝 #18B7F6</span>
+<span class="swatch"><i style="background:#D7EEF6"></i>天光白 #D7EEF6</span>
+</div>
+<div class="vote-card" role="note">
+<span class="v-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.3 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.4 12 21 12 21Z" transform="scale(.92) translate(1,0)"/></svg></span>
+<div><b>微博之夜投票进行中</b><p>玩之前也别忘了：记得去微博 App 为梓渝投票。每一票，都是陪他一起往前游。</p></div>
+</div>
+</section>
+<section class="ladder" aria-label="六级称号阶梯">
+<h2>从浅海，游向深海</h2>
+<p class="lad-sub">一局 24 题，答对越多，游得越深。6 个等级、6 个称号——你能游到第几级？</p>
+<div class="lad-grid"><div class="lad lad-1"><svg class="fish" width="30" viewBox="0 0 120 90" fill="none" aria-hidden="true"><path d="M14 45c14-19 33-28 52-28 14 0 24 7 29 12l-9 16 9 16c-5 5-15 12-29 12-19 0-38-9-52-28Z" stroke="#2b6ea8" stroke-width="6" stroke-linejoin="round"/><path d="M95 29l14-9v50L95 61" stroke="#2b6ea8" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="39" r="5" fill="#2b6ea8"/></svg><span class="lv">Lv.1</span><span class="t">路过小鱼塘</span><span class="need">答对 0 – 5 题</span></div><div class="lad lad-2"><svg class="fish" width="36" viewBox="0 0 120 90" fill="none" aria-hidden="true"><path d="M14 45c14-19 33-28 52-28 14 0 24 7 29 12l-9 16 9 16c-5 5-15 12-29 12-19 0-38-9-52-28Z" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><path d="M95 29l14-9v50L95 61" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="39" r="5" fill="#ffffff"/></svg><span class="lv">Lv.2</span><span class="t">初入渝海</span><span class="need">答对 6 – 10 题</span></div><div class="lad lad-3"><svg class="fish" width="42" viewBox="0 0 120 90" fill="none" aria-hidden="true"><path d="M14 45c14-19 33-28 52-28 14 0 24 7 29 12l-9 16 9 16c-5 5-15 12-29 12-19 0-38-9-52-28Z" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><path d="M95 29l14-9v50L95 61" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="39" r="5" fill="#ffffff"/></svg><span class="lv">Lv.3</span><span class="t">渝制朋友圈常客</span><span class="need">答对 11 – 15 题</span></div><div class="lad lad-4"><svg class="fish" width="48" viewBox="0 0 120 90" fill="none" aria-hidden="true"><path d="M14 45c14-19 33-28 52-28 14 0 24 7 29 12l-9 16 9 16c-5 5-15 12-29 12-19 0-38-9-52-28Z" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><path d="M95 29l14-9v50L95 61" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="39" r="5" fill="#ffffff"/></svg><span class="lv">Lv.4</span><span class="t">知渝小能手</span><span class="need">答对 16 – 19 题</span></div><div class="lad lad-5"><svg class="fish" width="54" viewBox="0 0 120 90" fill="none" aria-hidden="true"><path d="M14 45c14-19 33-28 52-28 14 0 24 7 29 12l-9 16 9 16c-5 5-15 12-29 12-19 0-38-9-52-28Z" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><path d="M95 29l14-9v50L95 61" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="39" r="5" fill="#ffffff"/></svg><span class="lv">Lv.5</span><span class="t">资深小渝饲养员</span><span class="need">答对 20 – 22 题</span></div><div class="lad lad-6"><svg class="fish" width="60" viewBox="0 0 120 90" fill="none" aria-hidden="true"><path d="M14 45c14-19 33-28 52-28 14 0 24 7 29 12l-9 16 9 16c-5 5-15 12-29 12-19 0-38-9-52-28Z" stroke="#ffd97a" stroke-width="6" stroke-linejoin="round"/><path d="M95 29l14-9v50L95 61" stroke="#ffd97a" stroke-width="6" stroke-linejoin="round"/><circle cx="40" cy="39" r="5" fill="#ffd97a"/></svg><span class="lv">Lv.6</span><span class="t">骨灰级YUNI</span><span class="need">答对 23 – 24 题</span></div></div>
+</section>
+</main>
+
+<!-- QUIZ -->
+<main id="view-quiz" class="view">
+<section class="card" style="margin-top:26px">
+<div class="quiz-head">
+<div class="qcount">第 <span id="q-now">1</span> 题 <small>/ 24</small></div>
+<div class="timer" id="timer">0:00</div>
+</div>
+<div class="progress"><i id="progress-bar"></i></div>
+<div class="live-bar"><span class="live streak" id="live-streak">连对 0 ✦</span><span class="live next" id="live-next"></span></div>
+<div class="chips"><span class="chip" id="chip-cat"></span><span class="chip" id="chip-diff"></span></div>
+<p class="qtext" id="q-text"></p>
+<div class="opts" id="opts"></div>
+<div class="feedback" id="feedback" role="status"></div>
+<div class="quiz-foot">
+<span class="score-now" id="score-now">已答对 0 题</span>
+<div class="quiz-nav">
+<button class="btn btn-ghost btn-prev" id="btn-prev" type="button" disabled>← 上一题</button>
+<button class="btn btn-primary btn-next" id="btn-next" type="button">下一题 →</button>
+</div>
+</div>
+</section>
+</main>
+
+<!-- RESULT -->
+<main id="view-result" class="view">
+<section class="card" style="margin-top:26px">
+<div class="result-hero">
+<div class="score-ring">
+<svg width="168" height="168" viewBox="0 0 168 168">
+<circle cx="84" cy="84" r="74" fill="none" stroke="rgba(102,107,206,.15)" stroke-width="12"/>
+<circle id="ring-fg" cx="84" cy="84" r="74" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/>
+<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#666BCE"/><stop offset="1" stop-color="#18B7F6"/></linearGradient></defs>
+</svg>
+<div class="num"><b id="r-score">0</b><span>答对 / 24 题</span></div>
+</div>
+<div class="badge" id="r-badge"><span>LEVEL</span><b id="r-badge-lv">Lv.1</b></div>
+<div class="level" id="r-level"></div>
+<p class="level-words" id="r-words"></p>
+<div class="lv-progress" id="r-lv-progress" aria-hidden="true"></div>
+<div class="lv-labels" id="r-lv-labels" aria-hidden="true"></div>
+<p class="next-hint" id="r-next-hint"></p>
+<p class="session-best" id="r-session-best"></p>
+<div class="stat-row">
+<div class="stat"><b id="r-pct">0%</b><span>正确率</span></div>
+<div class="stat"><b id="r-time">0:00</b><span>用时</span></div>
+<div class="stat"><b id="r-wrong">0</b><span>错题</span></div>
+<div class="stat"><b id="r-streak">0</b><span>最高连对</span></div>
+</div>
+</div>
+
+<h2 class="sec">分项表现</h2>
+<div class="bars" id="r-bars"></div>
+
+<h2 class="sec">错题回顾</h2>
+<div class="review" id="r-review"></div>
+
+<div class="result-cta">
+<button class="btn btn-primary" id="btn-again">再来一局</button>
+<button class="btn btn-ghost" id="btn-copy">复制我的成绩</button>
+</div>
+<div class="vote-card" role="note">
+<span class="v-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg></span>
+<div><b>玩完别忘了去投票</b><p>微博之夜投票进行中，记得去微博 App 为梓渝投票——成绩留在这一页，喜欢要送到他面前。</p></div>
+</div>
+<div class="quote-end">
+<div class="q-mark" aria-hidden="true">✦ ✦ ✦</div>
+<blockquote>「希望大家在没见面的日子也都在好好生活」</blockquote>
+<cite>—— 梓渝对 YUNI 说的话 · 圣诞快乐，跨年也一起游向新一年</cite>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="fishline">✦ ✦ ✦</div>
+<blockquote style="margin:0 0 6px;font-size:16px;font-weight:700;color:#4c54b8">「希望我们下次见面，可以不用等太久」</blockquote>
+<div>《渝知多少 / YUNI QUIZ》为非官方粉丝项目，与艺人本人及所属团队无关，不使用艺人照片。题库共 <span class="bank-count">…</span> 题，资料整理自公开采访与粉丝记录。</div>
+<div style="font-size:12px;opacity:.85">本页使用匿名访问统计，只记录访问与完成次数，不记录个人身份与成绩。</div>
+</footer>
+</div>
+
+<!-- HOW TO PLAY -->
+<div class="modal" id="modal-how" role="dialog" aria-modal="true" aria-labelledby="how-title">
+<div class="sheet">
+<h2 id="how-title">怎么玩</h2>
+<p>一局 24 道题，从 <span class="bank-count">…</span> 道题库里随机抽取，每局都不太一样：</p>
+<ul>
+<li><b>6 大类，每类正好抽 4 题</b>：初识与成长、音乐与专辑、舞台与巡演、作品与采访、日常与朋友圈、YUNI与荣光。</li>
+<li>难度有爬坡感：前段入门热身，中段进阶，最后几题是骨灰冲刺；每题 4 个选项，顺序随机。</li>
+<li>点选后立刻揭晓对错和解析，看完再点「下一题」，不用抢时间——慢慢来，也很好。从第 2 题起可以点「上一题」回看已答的题目，选项顺序、你的选择和解析都会原样保留，但不能改答案；再点「下一题」就能顺着回到刚才的进度。</li>
+<li>答题时顶部会实时显示连对数，以及距离下一等级还差几题。</li>
+<li>右上角可以开关音效：答对、连对、升级都有清清爽爽的小提示音，不想听随时关掉。</li>
+<li>这是进阶版：不少题目是名场面还原、采访细节，还有「渝国十二皇子」音乐节造型认亲——大皇子、二皇子、小七、小八，你认得全吗？渝国公主、7299、玫时莓刻、金九哥这些粉丝 IP 也在题里，答对靠的是陪他走过的那些日子。</li>
+</ul>
+<p><b>6 个等级称号（答对题数 / 24）</b></p>
+<table class="levels">
+<tr><td>Lv.1 · 0 – 5</td><td>路过小鱼塘</td></tr>
+<tr><td>Lv.2 · 6 – 10</td><td>初入渝海</td></tr>
+<tr><td>Lv.3 · 11 – 15</td><td>渝制朋友圈常客</td></tr>
+<tr><td>Lv.4 · 16 – 19</td><td>知渝小能手</td></tr>
+<tr><td>Lv.5 · 20 – 22</td><td>资深小渝饲养员</td></tr>
+<tr><td>Lv.6 · 23 – 24</td><td>骨灰级YUNI</td></tr>
+</table>
+<p>答完可以看等级徽章、6 类分项掌握度和错题回顾；「复制我的成绩」能把带称号的结果文案复制下来，粘贴到任何地方分享。再来一局时，本轮会话的最高等级会保留在结果页，方便你冲级。圣诞与跨年期间，页面会有雪花和星光陪你一起游；微博之夜投票进行中，也别忘了去微博 App 为梓渝投票。</p>
+<div class="close-row"><button class="btn btn-primary" id="btn-how-close">知道了，开始吧</button></div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var BANK = [["first","入门","基础","梓渝的生日是哪一天？",["7 月 6 日","3 月 3 日","6 月 25 日","7 月 14 日"],0,"他出生于 2002 年 7 月 6 日，巨蟹座。"],["first","入门","基础","梓渝出生于江苏哪座城市？",["南京","连云港","青岛","无锡"],1,"他生于江苏连云港，采访里提过家乡的小鱼煎饼和海鲜汤包。"],["first","入门","粉丝文化","梓渝的应援色叫什么名字？",["星渝色","鱼泥色","极速蓝","海棠粉"],0,"应援色名为「星渝色」，由三色组成。"],["first","进阶","粉丝文化","星渝色的三色不包括哪一个？",["幻海紫 #666BCE","梦想蓝 #18B7F6","天光白 #D7EEF6","海棠红"],3,"三色是幻海紫、梦想蓝、天光白，正是本站的配色。"],["first","进阶","粉丝文化","粉丝名与应援色是在哪一天公布的？",["2020 年 8 月 13 日","2021 年 6 月 25 日","2025 年 6 月 16 日","2026 年 7 月 6 日"],0,"2020 年 8 月 13 日公布，早于光合少年出道。"],["first","入门","职业历程","梓渝参加的第一个选秀节目是？",["《青春有你 3》","《少年之名》","《欧皇驾到》","《花开的少年们》"],1,"2020 年优酷《少年之名》是他的选秀起点。"],["first","进阶","职业历程","在《少年之名》中，梓渝的最终名次是？",["第 22 名","第 31 名","第 33 名","第 9 名"],2,"《少年之名》最终第 33 名。"],["first","进阶","职业历程","按主流口径，梓渝在《青春有你 3》的最终名次是？",["第 21 名","第 22 名","第 31 名","第 33 名"],2,"三次排名为 22 / 21 / 31，最终第 31 名（个别百科写作 33，以主流口径为准）。"],["first","入门","职业历程","梓渝出道的组合叫什么？",["光合少年","少年之名","瑞鹤少年","极速小鱼"],0,"2021 年以五人组合光合少年出道。"],["first","进阶","职业历程","光合少年的正式出道日是？",["2020 年 6 月 26 日","2021 年 6 月 25 日","2022 年 8 月 25 日","2024 年 5 月 15 日"],1,"2021 年 6 月 25 日正式出道。"],["first","骨灰","职业历程","光合少年的首张专辑 / EP 叫什么？",["《NEW LIGHT》","《梓渝》","《Shake That》","《Follow Me》"],0,"首专《NEW LIGHT》，主打歌是《光》；《Shake That》是 2022 年的后续单曲。"],["first","入门","粉丝文化","粉丝名 YUNI 的谐音含义不包括哪一个？",["与你","渝你","于你","芋泥"],3,"YUNI 取「与你 / 渝你 / 于你」之意；「芋泥」是粉丝衍生叫法，不是官方定义。"],["first","入门","基础","梓渝的星座是？",["双子座","巨蟹座","狮子座","天秤座"],1,"他出生于 7 月 6 日，是巨蟹座。"],["first","进阶","基础","梓渝就读的院校与专业是？",["北京现代音乐研修学院表演系","中央戏剧学院表演系","上海音乐学院声乐系","北京舞蹈学院音乐剧系"],0,"公开资料显示他就读于北京现代音乐研修学院表演系。"],["first","进阶","成长","据新京报专访，17 岁离家赴京时他第一次做什么？",["第一次看海","第一次坐飞机","第一次登台","第一次坐高铁"],1,"采访里他提到 17 岁离家去北京，那是他第一次坐飞机。"],["music","进阶","音乐","梓渝的首支个人单曲是？",["《Kiss me, and?》","《你过得还好吗》","《Call me》","《拥抱你的我》"],1,"2024 年 5 月 15 日发布《你过得还好吗》。"],["music","进阶","音乐","2025 年生日当天（7 月 6 日）上线的单曲是？",["《萤火星球》","《拥抱你的我》","《大城小爱》","《泥潭》"],1,"《拥抱你的我》在 2025 年 7 月 6 日生日当天上线。"],["music","骨灰","音乐","《恒星》是一首什么性质的歌？",["影视 OST","公益主题曲","翻唱作品","专辑彩蛋曲"],1,"《恒星》是益耳行动相关的公益主题曲，2025 年 9 月 27 日发布。"],["music","进阶","音乐","下面哪一首是翻唱作品？",["《泥潭》","《晨昏线》","《我是一只鱼》","《下一页》"],2,"《我是一只鱼》翻唱自任贤齐，也是巡演歌单里的常客。"],["music","骨灰","音乐","《不渝》的发行日期是？",["2025 年 12 月 15 日","2025 年 12 月 20 日","2026 年 2 月 10 日","2025 年 10 月 18 日"],1,"《不渝》2025 年 12 月 20 日发行，正值首轮巡演南京站期间。"],["music","入门","专辑","梓渝的首张同名专辑叫什么？",["《游点意思》","《梓渝》","《七秒之外》","《渝人码头》"],1,"首张同名专辑《梓渝》共 10 首，2026 年 8 月完整上线。"],["music","进阶","专辑","专辑《梓渝》的先行曲是？",["《RUN IT》","《贰拾肆》","《游向陆地的鱼》","《此间是少年》"],2,"先行曲《游向陆地的鱼》率先上线。"],["music","进阶","专辑","先行曲《游向陆地的鱼》的上线日期是？",["2026 年 8 月 5 日","2026 年 8 月 17 日","2026 年 8 月 24 日","2026 年 7 月 6 日"],0,"2026 年 8 月 5 日 0 点在 QQ 音乐、酷狗、酷我上线；8 月 24 日专辑完整上线。"],["music","入门","专辑","专辑里被称为生日曲 / 主打的歌是？",["《闯》","《贰拾肆》","《时间漫步》","《渝人码头》"],1,"《贰拾肆》是写给 24 岁的生日曲，他说「现在这个愿望实现了，我兑现了年轻时自己的梦想」。"],["music","骨灰","专辑","专辑《梓渝》的彩蛋曲是哪一首？",["《此间是少年》","《不回头的人》","《致亲爱的自己》","《没有你是漫长雨季》"],0,"彩蛋曲是《此间是少年》。"],["music","进阶","专辑","《RUN IT》里的标志性短句是？",["「海底里种南瓜」","「别问对不对，只说不后退」","「第一口粉丝来吃」","「不急」"],1,"青春曲《RUN IT》唱的是「别问对不对，只说不后退」。"],["music","骨灰","音乐","「海底里种南瓜」这句歌词出自哪首歌？",["《宇宙游乐场》","《巷口》","《故乡月》","《凌绝顶》"],0,"出自 2026 年 6 月 1 日的《宇宙游乐场》。"],["music","进阶","音乐","2026 年 11 月 30 日上线的新单曲是？",["《巷口》","《凌绝顶》","《故乡月》","《情深深雨濛濛》"],0,"《巷口》2026 年 11 月 30 日 0 点上线，唱「人间的烟火最温柔」。"],["music","入门","音乐","2025 年 7 月 30 日上线的《大城小爱》是？",["翻唱作品","原创单曲","专辑曲目","影视 OST"],0,"《大城小爱》是 2025 年 7 月 30 日上线的翻唱作品。"],["music","入门","专辑","专辑《梓渝》一共收录几首歌？",["8 首","10 首","12 首","24 首"],1,"首张同名专辑共 10 首，2026 年 8 月完整上线。"],["music","进阶","音乐","单曲《故乡月》的发行日期是？",["2025 年 12 月 20 日","2026 年 2 月 10 日","2026 年 5 月 20 日","2026 年 11 月 30 日"],1,"《故乡月》于 2026 年 2 月 10 日发行。"],["music","进阶","专辑","下面哪一首不在专辑《梓渝》里？",["《渝人码头》","《闯》","《巷口》","《时间漫步》"],2,"《巷口》是 2026 年 11 月的单曲，不在专辑曲目中。"],["music","进阶","音乐","《凌绝顶》里他尝试了什么唱法？",["说唱","美声","戏腔","爵士"],2,"据 COSMO 采访，戏腔他一开始害怕，后来还是尝试了——选歌标准是自己喜欢、没尝试过。"],["music","骨灰","音乐","毕晓歆参与词曲的作品是？",["《肆意生花》","《恒星》","《不渝》","《巷口》"],1,"《恒星》《Too Deep》《雨后晴天》都有毕晓歆参与词曲。"],["music","骨灰","音乐","2025 年 9 月 7 日同日上线的两首歌是？",["《晨昏线》与《Too Deep》","《泥潭》与《褪黑素》","《下一页》与《雨后晴天》","《恒星》与《我可以》"],0,"《晨昏线》和《Too Deep》在 2025 年 9 月 7 日同日上线。"],["music","进阶","采访细节","如果你在采访里问梓渝选歌的标准，他会怎么说？",["自己喜欢，再加上没尝试过","只要够热门就行","全听公司安排","只唱抒情慢歌"],0,"据 COSMO 采访，他的选歌标准是自己喜欢、没尝试过——《凌绝顶》的戏腔就是先害怕、后尝试的。"],["stage","入门","舞台巡演","梓渝首轮巡演的名字是？",["七秒之外","游点意思","极速小鱼","渝制朋友圈"],1,"巡演名「游点意思」——他希望大家回想起来觉得「哦，有点意思」。"],["stage","进阶","舞台巡演","首轮巡演的首站城市是？",["贵阳","武汉","南京","厦门"],2,"2025 年 12 月 19–20 日从南京开启。"],["stage","进阶","舞台巡演","巡演武汉站的场馆是？",["凤凰体育馆","光谷国际网球中心","银河综艺馆","青奥体育公园"],1,"武汉站在光谷国际网球中心连开三场；凤凰体育馆是厦门站。"],["stage","入门","舞台巡演","「游点意思 Pro」澳门站的场馆是？",["银河综艺馆","光谷国际网球中心","凤凰体育馆","贵阳国际会展中心"],0,"澳门站在银河综艺馆三连开。"],["stage","进阶","舞台巡演","「游点意思 Pro」澳门站的日期是？",["2026 年 11 月 13–15 日","2025 年 12 月 19–20 日","2026 年 1 月 16–18 日","2026 年 7 月 5–6 日"],0,"2026 年 11 月 13–15 日，银河综艺馆三连开。"],["stage","骨灰","舞台巡演","2025 年盐城银河左岸音乐节，梓渝的演出日期是？",["8 月 2 日","7 月 20 日","9 月 20 日","11 月 16 日"],1,"2025 年 7 月 20 日盐城站；8 月 2 日是贵阳站。"],["stage","入门","舞台巡演","首轮巡演「游点意思」一共走了几座城市？",["3 座","4 座","6 座","10 座"],1,"一轮 4 城 10 场：南京、贵阳、武汉、厦门。"],["stage","入门","舞台巡演","巡演名「游点意思」的由来是希望大家回想起来觉得？",["很感动","有点意思","很热闹","很梦幻"],1,"他在采访里说，希望大家回想起来觉得「哦，有点意思」。"],["stage","进阶","舞台巡演","巡演的跨年站（12 月 31 日–1 月 1 日）在哪座城市？",["南京","武汉","贵阳","厦门"],2,"贵阳站正好跨年，在贵阳国际会展中心连开两场。"],["stage","进阶","舞台巡演","巡演厦门站的场馆是？",["光谷国际网球中心","银河综艺馆","凤凰体育馆","青奥体育公园"],2,"厦门站在凤凰体育馆连开三场收官一轮巡演。"],["stage","进阶","音乐节","2025 年贵阳音乐节站的演出日期是？",["7 月 20 日","8 月 2 日","8 月 17 日","9 月 20 日"],1,"2025 年 8 月 2 日贵阳站；7 月 20 日是盐城站。"],["stage","进阶","选秀舞台","《青春有你 3》中他与导师邓紫棋合作的舞台是？",["《Follow Me》","《天天》","《超能力》","《立》"],2,"合作舞台是《超能力》。"],["stage","进阶","舞台巡演","巡演南京首站的场馆是？",["梦之蓝青奥体育公园","光谷国际网球中心","凤凰体育馆","贵阳国际会展中心"],0,"2025 年 12 月 19–20 日，南京梦之蓝青奥体育公园开启首轮巡演。"],["stage","进阶","舞台巡演","巡演武汉站连开了几场？",["1 场","2 场","3 场","4 场"],2,"2026 年 1 月 16–18 日在光谷国际网球中心连开三场。"],["stage","骨灰","音乐节","2025 年青岛 JUMP PARK 音乐节的演出日期是？",["8 月 2 日","8 月 17 日","9 月 21 日","10 月 5 日"],1,"2025 年 8 月 17 日青岛站。"],["stage","骨灰","音乐节","2025 年杭州氧气音乐节的演出日期是？",["10 月 25 日","11 月 8 日","11 月 9 日","11 月 16 日"],3,"2025 年 11 月 16 日杭州氧气音乐节。"],["stage","骨灰","音乐节","2025 年南京大眼音乐节的演出日期是？",["11 月 8 日","11 月 9 日","11 月 16 日","10 月 25 日"],1,"2025 年 11 月 9 日南京大眼音乐节，前一天在莆田。"],["stage","骨灰","选秀舞台","下面哪个不是《少年之名》时期的舞台？",["《悟空传》","《就酱》","《自然醒》","《超能力》"],3,"《超能力》是《青春有你 3》与邓紫棋的合作舞台。"],["stage","骨灰","舞台巡演","据公开售票信息，「游点意思 Pro」澳门站的票价区间是？",["380–1280 元","680–1980 元","880–2380 元","免费预约"],1,"公开信息口径为 680–1980 元，银河综艺馆三连开。"],["stage","骨灰","音乐节","2025 年常州太湖湾音乐节他演了哪两天？",["10 月 2 日和 4 日","10 月 5 日和 25 日","9 月 20 日和 21 日","11 月 8 日和 9 日"],0,"常州太湖湾 10 月 2 日、4 日两场，中间还去了泸州。"],["stage","进阶","名场面","澳门演唱会上，梓渝呼吁大家怎么做？",["安安静静享受两个小时的音乐演出","把灯牌举得更高","大声喊出他的名字","多拍视频发到网上"],0,"他说希望大家安安静静地享受这两个小时的音乐演出，他会把更多精力放在歌曲和舞蹈上，希望大家感受到这是一场快乐的相见（微博视频号报道口径）。"],["stage","入门","名场面","2025 年南京首场演唱会，全场蓝色荧光棒汇成的应援被粉丝称为？",["蓝海","红海","金海","绿海"],0,"2025 年 12 月 19 日南京首场，全场蓝色荧光棒汇成蓝海；媒体报道他唱《不渝》时哽咽致谢，把南京比作他的海底世界（媒体报道口径）。"],["stage","进阶","名场面","如果你在贵阳跨年演唱会安可现场，他粉发造型哽咽唱了哪首歌？",["《我怀念的》","《不渝》","《泪桥》","《拥抱你的我》"],0,"据媒体报道，贵阳跨年安可他以粉发造型哽咽演绎《我怀念的》，大屏同步闪现 2025 年夏季音乐节片段（媒体报道口径）。"],["stage","进阶","皇子认亲","刷到粉丝喊「大皇子」，你脑子里浮现的是哪一场音乐节？",["盐城音乐节","贵阳音乐节","常州音乐节 day2","泸州音乐节"],0,"大皇子 = 盐城音乐节，是十二皇子序列的开篇。贵阳是二皇子，常州 day2 是小七，泸州是小八。"],["stage","骨灰","皇子认亲","闭眼回想大皇子的造型，最标志性的组合是哪一套？",["蓝挑染发 + 黑色亮片上衣 / 格纹领带","粉发 + 灰色西装配粉衬衫 / 条纹领带","浅色上衣 + 红裤","蓝色牛仔风舞台装"],0,"大皇子是蓝挑染发配黑色亮片上衣、格纹领带。后三套分别是二皇子、小七和小八——认亲别认错人。"],["stage","进阶","皇子认亲","粉丝口中的「二公主」，是哪一场？",["二皇子 · 贵阳音乐节","大皇子 · 盐城音乐节","小七 · 常州音乐节 day2","小八 · 泸州音乐节"],0,"贵阳音乐节那套造型，粉丝既叫二皇子，也叫二公主——同一位，两个封号，排面拉满。"],["stage","骨灰","皇子认亲","只看造型认亲：粉发、灰色西装配粉衬衫和条纹领带，这是谁？",["二皇子（二公主）","大皇子","小七","小八"],0,"这是贵阳音乐节的二皇子造型，也被粉丝叫作二公主。粉发一出场，封号就多了一个。"],["stage","进阶","皇子认亲","小七登场：浅色上衣配红裤，这套造型出自哪一场？",["常州音乐节 day2","盐城音乐节","贵阳音乐节","泸州音乐节"],0,"小七 = 常州音乐节 day2，浅色上衣配红裤，红裤一亮相就知道是他。"],["stage","进阶","皇子认亲","小八穿着蓝色牛仔风舞台装亮相，你猜这是哪座城市的音乐节？",["泸州","常州","盐城","贵阳"],0,"小八 = 泸州音乐节，蓝色牛仔风舞台装。紧跟在小七后面出场，兄弟俩挨着排。"],["stage","入门","粉丝昵称","群里有人喊「渝国二公主来了」，你脑子里立刻浮现的是哪一套造型？",["贵阳音乐节的粉发，灰色西装配粉衬衫","盐城音乐节的蓝挑染发，黑色亮片上衣","常州音乐节 day2 的浅色上衣配红裤","泸州音乐节的蓝色牛仔风舞台装"],0,"渝国公主就是贵阳音乐节那位粉发二公主，也被叫作长公主，灰色西装配粉衬衫——公主一出场，排面先到。"],["stage","进阶","皇子认亲","刷到粉丝喊「老七」，你马上对上号：这是哪一场、哪一套？",["常州音乐节 day2，浅色上衣配红裤","贵阳音乐节，粉发配灰色西装","盐城音乐节，蓝挑染发配黑色亮片上衣","泸州音乐节，蓝色牛仔风舞台装"],0,"老七就是小七，常州音乐节 day2 那套浅色上衣配红裤。叫小七是亲切，叫老七是资历。"],["works","进阶","影视","梓渝在《将军在下》中饰演的角色是？",["萧绊","阿呜","涂山烬","傅廷修"],0,"《将军在下》是他 2022 年开机的首部剧，饰演萧绊。"],["works","进阶","影视","梓渝在《段秘书为何那样呢》中饰演？",["沈不凡","段景泽","厉云廷","纪南风"],1,"饰演段景泽；沈不凡、厉云廷是他其他短剧的角色。"],["works","骨灰","影视","互动影视《盛世天下·媚娘篇》中梓渝饰演？",["辩机","叶如君","江阳","李保南"],0,"他饰演辩机（个别资料异写为「辩积」）。"],["works","骨灰","影视","梓渝是怎么争取到辩机这个角色的？",["被星探发掘","主动私信团队争取","选秀胜出","粉丝投票"],1,"据 17173 报道，他主动私信团队争取，清澈的眼神打动了主创。"],["works","进阶","影视","梓渝在《镜中陌生人》中饰演的角色是？",["沈不凡","厉云廷","阿呜","吴承希"],1,"《镜中陌生人》饰演厉云廷。"],["works","进阶","影视","梓渝在《三嫁魔君》中饰演的角色是？",["阿呜","涂山烬","傅廷修","萧绊"],0,"《三嫁魔君》饰演阿呜。"],["works","进阶","影视","梓渝在《朕的妙妃是暴君》中饰演的角色是？",["段景泽","吴其穹","涂山烬","辩机"],2,"《朕的妙妃是暴君》饰演涂山烬。"],["works","进阶","综艺","2020 年梓渝除了选秀还参加了哪档综艺？",["《欧皇驾到》","《花开的少年们》","《青春有你 3》","《少年之名》"],0,"《欧皇驾到》是 2020 年 9 月的综艺；《花开的少年们》在 2021 年。"],["works","骨灰","影视","梓渝在《钱途无量！我教公子开银行》中饰演的角色是？",["吴承希","傅廷修","沈不凡","厉云廷"],1,"饰演傅廷修；吴承希是《京城之等待一场离别雪》的角色。"],["works","骨灰","影视","梓渝的首部剧《将军在下》开机日期是？",["2021 年 6 月 25 日","2022 年 8 月 25 日","2024 年 5 月 15 日","2025 年 6 月 16 日"],1,"2022 年 8 月 25 日开机，饰演萧绊，是他的首部剧。"],["daily","入门","账号","梓渝的微博账号名是？",["我是梓渝_","梓渝官方粉丝团","瑞鹤娱乐","胖头仔-TOTO"],0,"微博 @我是梓渝_，抖音和小红书叫「我是梓渝」。"],["daily","进阶","账号","梓渝的 Instagram 账号是？",["ziyu_0706","ziyu20020706","Only_ZiYu","YUNI"],1,"IG 是 ziyu20020706（生日）；ziyu_0706 是他的 TikTok。"],["daily","入门","vlog","梓渝的日常 vlog 系列叫什么？",["《渝周晚报》","《渝制朋友圈》","《七秒之外》","《游点意思》"],1,"工作室 vlog 系列《渝制朋友圈》，到 2026 年 12 月已更新至第 22 回。"],["daily","进阶","vlog","《渝制朋友圈》第 21 回的主题是？",["室内冲浪","秋山拾栗","夜市竞趣","萌宠世界杯"],1,"第 21 回「秋山拾栗」：拾栗子、自制披萨、溪边打水漂，还说了「第一口粉丝来吃」。"],["daily","进阶","vlog","刷到《渝制朋友圈》第 19 回，他摔了约五次还自嘲「有浅酌两杯了」——他在挑战什么？",["冲浪","滑雪","攀岩","潜水"],0,"第 19 回是室内冲浪，他摔了约五次，还自嘲「有浅酌两杯了」（媒体稿口径）。"],["daily","骨灰","vlog","《渝制朋友圈》第 22 回关联的新歌是？",["《故乡月》","《巷口》","《RUN IT》","《恒星》"],1,"第 22 回「四折叠」与新歌《巷口》相关。"],["daily","入门","宠物","梓渝的两只猫叫什么名字？",["大鱼和小十一","胖头仔和 TOTO","阿比和夕夕","小鱼和大鱼"],0,"大鱼是豹猫，小十一是阿比西尼亚猫，2025 年 12 月公开。"],["daily","骨灰","宠物","据《时尚COSMO》采访，小十一的特点是？",["爱睡觉、会打呼","会用爪子抱住手臂，爱拥抱","怕人","爱游泳"],1,"采访里他说小十一会用爪子抱住他的手臂，很爱拥抱。"],["works","入门","杂志采访","翻开《时尚COSMO》六月刊采访梓渝，文章标题是？",["《慢下来，也很好》","《用一张专辑重新介绍自己》","《七秒之外》","《游点意思》"],0,"COSMO 六月刊采访题为《慢下来，也很好》。"],["works","进阶","杂志采访","梓渝在采访中形容自己的性格节奏是？",["急性子","慢性子，遇事「不急」","只爱热闹","讨厌看纪录片"],1,"他说「所有事情慢慢来，不着急」，是出了名的慢性子。"],["works","骨灰","杂志采访","据 COSMO 采访，他吃饭时常看的纪录片不包括？",["《人生一串》","《守护解放西》","《奇食记》","《动物世界》"],3,"他提过《人生一串》《守护解放西》《奇食记》，是位碳水爱好者。"],["works","进阶","杂志采访","2025 年梓渝登上的「金九」刊是？",["《时尚先生》","《时装男士》","《风度 men's uno》","《人民交通》"],1,"2025 年 9 月 20 日《时装男士》金九；《时尚先生》是银十。"],["works","进阶","杂志采访","2025 年梓渝登上的「银十」刊是？",["《时装男士》","《时尚COSMO》","《时尚先生》","《势界》"],2,"2025 年 10 月 24 日《时尚先生》银十。"],["works","骨灰","杂志采访","2026 年六月刊封面，梓渝登上的是哪本杂志？",["《时尚COSMO》","《风度 men's uno》","《星生加 NEXT》","《人民交通》"],0,"2026 年《时尚COSMO》六月刊封面，主题 INTO FANTASY（封面细节为粉丝汇总口径）。"],["daily","入门","账号","梓渝在抖音和小红书的账号名是？",["我是梓渝_","我是梓渝","梓渝ZIYU工作室","ziyu20020706"],1,"抖音和小红书叫「我是梓渝」，微博多一个下划线。"],["works","入门","喜好","据 COSMO 采访，梓渝不爱吃的食物是？",["辣椒","香菜","海鲜","面食"],1,"他不吃香菜；他是碳水爱好者，家乡有小鱼煎饼和海鲜汤包。"],["daily","进阶","账号","梓渝的 TikTok 账号是？",["ziyu20020706","ziyu_0706","Only_ZiYu","YUNI"],1,"TikTok 是 ziyu_0706；ziyu20020706 是 Instagram。"],["daily","进阶","vlog","《渝制朋友圈》第 17 回的主题是？",["赶大集","拿驾照","萌宠世界杯","夜市竞趣"],2,"第 17 回「萌宠世界杯」，大鱼和小十一出镜。"],["daily","进阶","vlog","《渝制朋友圈》第 14 回记录了他做什么？",["拿驾照","包饺子","室内冲浪","湖边赏春"],0,"第 14 回是拿驾照；包饺子是春节特别回。"],["daily","骨灰","vlog","《渝制朋友圈》第 11 回的主题是？",["变装挑战","赶大集","穿新衣测智商","秋山拾栗"],1,"第 11 回「赶大集」；第 16 回是穿新衣、测智商。"],["works","骨灰","杂志采访","据 COSMO 采访，他对粉丝说的话是？",["希望大家天天来见我","希望大家在没见面的日子也都在好好生活","希望大家多多买专辑","希望大家不要熬夜追星"],1,"原话是「希望大家在没见面的日子也都在好好生活」。"],["works","进阶","采访细节","据 COSMO 采访，梓渝说自己的表达欲比之前旺盛了，他希望自己能怎么样？",["更神秘一点","真实一点","话更少一点","更搞笑一点"],1,"原话大意是「表达欲比之前旺盛了……希望自己能真实一点」。"],["daily","入门","喜好","梓渝是碳水爱好者，他提过的家乡连云港美食是？",["板面和米线","热干面和豆皮","肉夹馍和手擀面","肠粉和虾饺"],2,"直播里推荐过秦记肉夹馍、黄记炒面和相记手擀面。"],["daily","进阶","宠物","大鱼是什么品种的猫？",["英国短毛猫","布偶猫","豹猫","橘猫"],2,"大鱼是豹猫，小十一是阿比西尼亚猫，2025 年 12 月公开。"],["daily","骨灰","宠物","小十一是什么品种的猫？",["阿比西尼亚猫","豹猫","暹罗猫","缅因猫"],0,"小十一是阿比西尼亚猫，会用爪子抱住他的手臂，很爱拥抱。"],["yuni","进阶","粉丝文化","梓渝的原创 IP 形象叫什么？",["胖头仔 TOTO","极速小鱼","小十一","大鱼"],0,"胖头仔 TOTO 是 2026 年 7 月出道的软萌小鱼 IP；大鱼和小十一是他的猫。"],["yuni","骨灰","粉丝应援","梓渝 24 岁生日的官方主题是？",["《沙漏旧忆》","《七秒之外》","《心动倒计》","《永恒之约》"],1,"主题是《七秒之外》；沙漏旧忆、心动倒计、七秒回鸣、永恒之约是它的四个篇章。"],["yuni","入门","公益","《恒星》这首歌关联的公益项目是？",["益耳行动","梭梭树种植","广西洪涝驰援","小鱼爱心图书室"],0,"《恒星》是益耳行动公益主题曲，关爱听障儿童。"],["yuni","进阶","公益","2026 年 11 月捐出 10 万元给益耳行动的主体是？",["粉丝团","梓渝本人","合作品牌","杂志社"],1,"据报道，他将维权获赔的 5 万元再自加 5 万元，共 10 万元捐给中国听力医学发展基金会益耳行动。"],["yuni","进阶","公益","向甘肃民勤捐赠 7600 棵梭梭树的主体是？",["梓渝本人","YUNI 粉丝","瑞鹤娱乐","杂志社"],1,"这是 YUNI 粉丝的生日公益（2026 年 6 月 22 日媒体报道口径），不是艺人本人捐赠。"],["yuni","骨灰","公益","据大公文汇报道，香港大埔宏福苑火灾时梓渝本人捐款多少？",["10 万元","20 万元","50 万元","100 万元"],2,"2025 年 11 月报道称他捐款 50 万元，并取消了线下活动。"],["yuni","进阶","商务成绩","梓渝在 Charlotte Tilbury 的头衔是？",["全球代言人","大中华区底妆代言人","亚太区品牌代言人","品牌挚友"],1,"2026 年 3 月 5 日官宣为大中华区底妆代言人。"],["yuni","骨灰","商务成绩","2026 年 9 月 12 日官宣的妮维雅头衔是？",["亚太区品牌代言人","全球品牌大使","底妆代言人","好物推荐官"],0,"妮维雅亚太区品牌代言人（欢网季报口径）。"],["yuni","进阶","商务成绩","2026 年 JOOX 相关奖项中获奖的两首歌是？",["《贰拾肆》与《不渝》","《巷口》与《恒星》","《泥潭》与《Too Deep》","《故乡月》与《凌绝顶》"],0,"据 2026 年 10 月 28 日报道，《贰拾肆》获年度最受欢迎华语歌曲，《不渝》获特别声量单曲，还是 TOTO 代领的奖。"],["yuni","入门","公益","益耳行动主要关爱的人群是？",["听障儿童","留守老人","流浪动物","乡村教师"],0,"益耳行动关爱听障儿童，《恒星》是其公益主题曲。"],["yuni","入门","粉丝应援","2026 年澳门站粉丝应援企划的名字是？",["七秒之外","世界绚烂互为归岸","游点意思","星渝色"],1,"据媒体报道，澳门应援企划名为「世界绚烂互为归岸」，含机场灯箱、轻轨、痛巴等。"],["yuni","进阶","公益","2025 年 9 月 25 日，梓渝在益耳行动的身份是？",["爱心传播大使","公益星推官","爱心传播官","形象代言人"],0,"2025 年 9 月成为益耳行动爱心传播大使，并探访听障儿童；2026 年 5 月升级为爱心大使（工作室口径）。"],["yuni","进阶","公益","2026 年 YUNI 粉丝驰援广西洪涝，是通过哪个基金会？",["中国听力医学发展基金会","北京新阳光慈善基金会","壹基金","中国红十字基金会"],1,"据 2026 年 7 月媒体报道，粉丝经北京新阳光慈善基金会驰援广西洪涝。"],["yuni","进阶","商务成绩","梓渝在「有棵树」的头衔是？",["大中华区底妆代言人","亚太区品牌代言人","全球品牌代言人","品牌挚友"],2,"2026 年 9 月 24 日官宣为有棵树全球品牌代言人（行业报道口径）。"],["yuni","进阶","商务成绩","梓渝在施洛华的头衔是？",["全球代言人","底妆代言人","好物推荐官","品牌大使"],0,"2026 年 1 月 17 日官宣施洛华全球代言人（界面新闻报道口径）。"],["yuni","进阶","奖项","2021 年梓渝获得的时髦青年奖项是？",["年度最具潜力男歌手","年度星光人物","最受欢迎华语歌曲","华语影响力艺人"],0,"2021 年获时髦青年年度最具潜力男歌手。"],["yuni","进阶","粉丝公益","2026 年生日公益中，YUNI 粉丝除了种梭梭树，还捐了什么？",["76 所高校猫协的猫粮","1000 册图书","11 套校服","50 把吉他"],0,"据 2026 年 6 月媒体报道，粉丝还为 76 所高校猫协捐赠猫粮，并为德仁苑捐了 11 台空调。"],["yuni","进阶","粉丝文化","原创 IP 胖头仔 TOTO 的出道日期是？",["2026 年 7 月 6 日","2026 年 7 月 14 日","2026 年 8 月 5 日","2025 年 12 月 2 日"],1,"胖头仔 TOTO 于 2026 年 7 月 14 日出道，是软萌小鱼形象。"],["yuni","骨灰","公益","2021 年梓渝担任的公益身份是？",["扬帆 e+ 公益星推官","乡村音乐课堂爱心传播官","益耳行动爱心大使","小鱼爱心图书室馆长"],0,"2021 年任扬帆 e+ 公益星推官；乡村音乐课堂爱心传播官是 2023 年。"],["stage","进阶","名场面","澳门站收官后梓渝发文：从年初厦门最后一场到澳门再次相见，多少天没在「游」点意思的舞台上见面了？",["186 天","268 天","286 天","365 天"],2,"286 天。他在 2026 年 11 月 15 日的微博里亲口数出这个天数——没见面的日子，他也在一天天数。"],["daily","入门","名场面","《渝制朋友圈》秋山拾栗那回，他自制披萨时说的话是？",["第一口粉丝来吃","第一口自己来吃","第一口给大鱼吃","第一口给小十一吃"],0,"第 21 回「秋山拾栗」拾栗子、自制披萨，他说「第一口粉丝来吃」。"],["stage","骨灰","名场面","澳门站收官微博的结尾，梓渝写下的愿望是？",["希望我们下次见面，可以不用等太久","希望明年还在澳门见","希望大家把灯牌带回家","希望下次唱满三个小时"],0,"原文是「最后，希望我们下次见面，可以不用等太久。」出自他 2026 年 11 月 15 日的收官微博。"],["yuni","进阶","粉丝昵称","粉丝群里有人喊「渝国十二皇子集合」，你立刻想到的是？",["12 场音乐节造型被粉丝合称「渝国十二子 / 十二皇子」","专辑里的 12 首歌各有一个封号","12 本杂志封面排成一排","他养过的 12 只小动物"],0,"粉丝把 12 场音乐节的不同造型编了号、起了名，合称「渝国十二子 / 十二皇子」——每一场出场，都像一位皇子登场。"],["yuni","骨灰","粉丝昵称","终极认亲：大皇子 → 二皇子 → 小七 → 小八，对应的城市顺序是？",["盐城 → 贵阳 → 常州 → 泸州","贵阳 → 盐城 → 泸州 → 常州","盐城 → 常州 → 贵阳 → 泸州","泸州 → 常州 → 贵阳 → 盐城"],0,"大皇子盐城、二皇子（也是二公主）贵阳、小七常州 day2、小八泸州。能顺口报出这串顺序，十二皇子你至少认全了四位。"],["yuni","进阶","粉丝IP","有人在群里甩出一串「7299」，你先拆开认人：7 和 2 分别是谁？",["7 是小七 / 老七，2 是二公主 / 长公主","7 是二公主 / 长公主，2 是小七 / 老七","7 是大皇子，2 是小八","7 是小八，2 是大皇子"],0,"7299 里，7 是常州音乐节 day2 的小七 / 老七，2 是贵阳粉发的二公主 / 长公主——都是他自己的不同造型，这对渝国CP先认住这两位本尊。"],["yuni","入门","粉丝IP","粉丝喊的「金九哥」可不是家里排行，这个称呼源于什么？",["《时装男士》九月刊的金九杂志衍生棉花娃娃","第九场音乐节的造型","专辑里的第九首歌","生日应援的九块大屏"],0,"金九哥源于《时装男士》九月刊的金九封面——封面一出，哥的地位就定了。"],["yuni","进阶","粉丝IP","现在刷到粉丝晒娃娃，金九哥还对应着哪个娃娃 IP 的名字？",["肥肥","胖头仔 TOTO","大鱼","小十一"],0,"金九哥如今也是粉丝娃娃 IP，娃娃名叫肥肥；胖头仔 TOTO 是另一位小鱼 IP，大鱼和小十一是他养的猫。"],["yuni","入门","基础资料与入门认知","胖头仔TOTO的出生日期？",["7月6日","8月2日","2月14日","9月7日"],1,"认真拜读我们胖头仔的身份证！！"],["yuni","入门","基础资料与入门认知","胖头仔TOTO的星座？",["巨蟹座","狮子座","天蝎座","摩羯座"],1,"认真拜读我们胖头仔的身份证！！"],["yuni","入门","基础资料与入门认知","梓渝的官方玩偶IP名字叫？",["大鱼","小十一","胖头仔TOTO","GISMOW"],2,"7月16号胖头仔来见面咯"],["first","进阶","过去经历 深入了解小渝内心世界","梓渝在做“一日店长”时，曾经体验过哪些工作？",["蛋糕制作、奶茶制作、服装收银","摄影、剪辑、视频拍摄","餐厅厨师、外卖配送、咖啡师","服装设计、模特、造型师"],0,"《风度Life》采访提到，他曾经做过蛋糕、奶茶，也做过服装收银员。"],["music","进阶","过去经历 深入了解小渝内心世界","梓渝为什么特别喜欢《萤火星球》这首歌？",["因为歌曲旋律非常悲伤","因为歌曲蕴含生命力和积极的生活态度","因为歌曲可以展示复杂的唱功技巧","因为歌曲是他第一次参与创作的作品"],1,"《时装男士》，“他被歌曲中的生命力和积极生活态度打动，也喜欢它欢快、情绪外放的风格。”"],["works","进阶","过去经历 深入了解小渝内心世界","梓渝在采访中提到，自己现在的人生格言从哪句话变成了哪句话？",["从“坚持就是胜利”变成“努力就会成功”","从“是金子在哪里都会发光”变成“烂命一条，就是干”","从“机会留给有准备的人”变成“永远相信自己”","从“慢慢来比较快”变成“只争朝夕”"],1,"《风度Life》采访中，他认为自己适应性很强，因此将人生格言改成了更加直接的“烂命一条，就是干”。"],["first","进阶","过去经历 深入了解小渝内心世界","梓渝认为，一个人坐地铁时，哪种状态让他觉得很舒适？",["和陌生人聊天","看手机上的工作消息","听着歌，看形形色色的人来来往往，沉浸在自己的世界里","一边坐地铁一边处理工作"],2,"《风度Life》采访中，他表示“他喜欢在人不多的时候，一个人坐地铁听歌，看身边的人来来往往。”"],["music","进阶","过去经历 深入了解小渝内心世界","梓渝在《拥抱你的我》中，特别喜欢哪一句歌词？",["“你是我最美的风景”","“我的雀跃、我的忧虑、我的忐忑、我的失意，写成诗句，藏进风里，飞奔向你”","“未来的路我们一起走”","“星光会照亮每一个梦”"],1,"《风度Life》采访中他提到，看到这句歌词时真的起了鸡皮疙瘩，因为它很符合自己与粉丝的相处状态。"],["music","进阶","过去经历 深入了解小渝内心世界","梓渝如何理解《拥抱你的我》歌词中“飞奔向你”的情感？",["把所有负面情绪都分享给粉丝","希望将自己的开心快乐分享给大家，消化忐忑和失意后再把好的状态呈现给大家","希望粉丝替自己承担工作压力","希望粉丝时刻关注自己的生活"],1,"《风度Life》采访中他表示，自己的开心和快乐希望与大家分享，而忐忑和失意会在自己消化之后再“飞奔向你”。"],["yuni","进阶","过去经历 深入了解小渝内心世界","梓渝在2025年生日直播中看到工作人员拿出的什么物品时，感到特别被触动？",["一面粉丝签名墙","一块展示他出道以来各阶段拍立得的亚克力板","一本记录粉丝留言的相册","一段过去演出的视频"],1,"《风度Life》采访，“他低头看到了自己一路走来的照片，抬头又看到了屏幕上庞大的祝福和关注量，情绪一下子涌了上来。”具体画面见小渝生日直播回放~一定要看！！"],["daily","进阶","粉丝题库","下列哪个选项“不是”2025年梓渝许下的生日愿望？",["如果现在是一场梦的话，那么希望它能做得更久一点","希望接下来自己能更好地出现在大家面前，让大家眼前一亮","赚大钱","希望自己能一直保持快乐"],3,"他的三个愿望是把这场梦做得更久、更好地出现在大家面前，还有赚大钱。"],["works","进阶","歌曲、专辑与作品辨识","梓渝认为，除了音乐之外，表演给自己带来了什么体验？",["可以接触不同的人生，获得新的感知","可以完全摆脱日常工作","可以减少专业训练的时间","可以不再需要音乐创作"],0,"“他认为藏在角色背后观察、体验不同的人生很新奇，也能从不同的人身上汲取能量。”"],["music","进阶","歌曲、专辑与作品辨识","《贰拾肆》与梓渝哪个个人信息有直接关联？",["24岁生日","出道年份","身高","出生城市"],0,"梓渝在新京报专访中解释，《贰拾肆》对应自己当年的年龄。"],["yuni","进阶","梓渝与YUNI的羁绊","梓渝认为，自己在还没有受到广泛关注，以及现在忙碌的日子里，获得了什么重要的支撑？",["专业老师的指导","团队提供的工作机会","粉丝表达的支持与爱意","过去积累的行业资源"],2,"《时装男士》，“所以不论那个时期，还是此刻，我都很感激对我表达支持和爱意的人。”他说，“在我还没有被那么多人关注的日子里，或者现在忙碌的日子里，我都被大家的爱支撑着，这些爱不含任何杂质，让获得爱意的我觉得很荣幸。其实我这个人配得感不高，会受宠若惊，所以还是想加倍努力，给大家争气，带来更多好作品。”"],["yuni","进阶","梓渝与YUNI的羁绊","梓渝在《时装男士》采访中提到，自己会完整观看粉丝剪辑的哪类视频？",["日常生活记录视频","音乐节视频","影视剧混剪视频","舞蹈教学视频"],1,"梓渝的敏感细腻也在这些细节的描述里显露无遗。他会看粉丝剪辑的音乐节视频，“从头到尾看完，感受到如此浓烈的爱，真的鼻头发酸。”每一次上台前，他都非常紧张，“整个人心揪着，堵在嗓子眼，喘不上来气，我真的想了好多办法去克服，让自己上台表现更好。”站在台上，他也会观察下面的观众，“能看到好多人的表情，大家头上都贴着散热贴、笑脸。我太想表现好了，想让大家有沉浸投入的体验，从我的表演里感受到一些共鸣。记得第一次唱 《拥抱你的我》，大家跟上来，…"],["music","进阶","歌曲、专辑与作品辨识","《时间漫步》在梓渝的专辑叙事中更像什么？",["一段关于旅途的写照","一首毕业典礼进行曲","一段悬疑故事","一首运动主题曲"],0,"梓渝在专访中将《时间漫步》形容为关于旅途、沿途风景的写照。"],["music","进阶","歌曲、专辑与作品辨识","《致亲爱的自己》让梓渝想起了什么经历？",["离开家乡来到北京","第一次参加音乐节","拍摄第一部短剧","第一次录制综艺"],0,"专访中，他提到歌曲相关歌词让他想起17岁离家来到北京的经历。"],["works","进阶","歌曲、专辑与作品辨识","梓渝在专访中提到，输入法有时会把“渝”自动默认成哪个字？",["瑜","愉","俞","榆"],0,"新京报专访中，梓渝谈到输入法常把“渝”默认成“瑜”。"],["stage","进阶","梓渝与YUNI的羁绊","哪一场音乐节，让梓渝以「暹罗猫」造型成为粉丝记忆中的经典？",["盐城音乐节","天津音乐节","鄂州音乐节","南京音乐节"],1,"还有谁没循环播放过小“暹罗猫”踢腿！"],["stage","进阶","2025音乐节演唱会杂志商务回忆","哪一场音乐节的造型被粉丝记录为二公主，并首次搭配「星渝色麦」？",["青岛","贵阳","天津","赣州"],1,"我不允许有人没看过二公主~抱抱宝宝"],["stage","进阶","2025音乐节演唱会杂志商务回忆","「豹猫」这个昵称对应哪一站的音乐节造型？",["南京","杭州","赣州","常州"],1,"小豹子~~ 还记得这场音乐节 宣布了什么吗！！！"],["stage","进阶","2025音乐节演唱会杂志商务回忆","哪一站的音乐节对应了「贝利亚朋」，贡献了吃纸片子名场面？",["莆田","赣州","南京","青岛"],1,"“哎呀~我吃纸片子了”"],["stage","进阶","2025音乐节演唱会杂志商务回忆","天津音乐节的舞台合集里，以下哪首歌出现在演出曲目中？",["《萤火星球》","《下一页》","《胆小鬼》","《趁黎明前来说爱吧》"],0,"踢腿！踢腿！我不允许有小yuni没看过！"],["stage","进阶","2025音乐节演唱会杂志商务回忆","在泸州音乐节的舞台记录中，梓渝曾用哪句话与观众互动？",["欢迎来到对抗路","欢迎来到萤火星球","欢迎来到我的世界","欢迎来到小鱼海"],0,"「欢迎来到对抗路」talk名场面之一"],["stage","进阶","2025音乐节演唱会杂志商务回忆","莆田音乐节的舞台记录中，哪个乐器表演让粉丝印象深刻？",["钢琴","吉他","架子鼓","小提琴"],2,"超级无敌帅的热血高校造型！YUNI必看片段之一！"],["stage","进阶","2025音乐节演唱会杂志商务回忆","在天津音乐节「暹罗猫」名场面中，粉丝特别提到了哪首歌里的歪头踢腿动作？",["《泥潭》","《萤火星球》","《拥抱你的我》","《此生不换》"],1,"啊啊啊啊啊啊啊 此生必看！"],["music","进阶","影视角色、专辑章节与采访细节","《拥抱你的我》中，以下哪组词语出现在歌词里？",["我的雀跃、我的忧虑、我的忐忑、我的失意","我的雀跃、我的热烈、我的自由、我的远方","我的青春、我的梦想、我的星河、我的未来","我的期待、我的快乐、我的勇气、我的世界"],0,"歌词里反复出现的是“我的雀跃、我的忧虑、我的忐忑、我的失意”，最后藏进风里，飞奔向你。"],["yuni","进阶","2025音乐节演唱会杂志商务回忆","在2025年渝国美帝之战中，获胜的是！",["7299","6699","7699","5499"],0,"必须是7299！！"],["music","进阶","影视角色、专辑章节与采访细节","专访中，梓渝将《致亲爱的自己》描述为与谁的对话？",["与过去的自己","与未来的搭档","与家乡的朋友","与剧中角色"],0,"歌曲名称和专访内容均围绕回望、感谢一路走来的自己。"],["music","进阶","跨作品时间线、创作表达与公开采访","梓渝希望通过新专辑传递怎样的概念？",["一场关于青春校园的故事","一路走过来的旅程","一次关于城市旅行的记录","一段关于童年生活的回忆"],1,"时尚Cosmo采访中道，他希望用第三视角回望过去、展望未来，传递“一路走过来的旅程”这一概念。"],["music","进阶","跨作品时间线、创作表达与公开采访","《雨后晴天》在公开资料中的上线日期是哪一天？",["2025年7月6日","2025年8月6日","2025年9月7日","2025年11月7日"],3,"《雨后晴天》于 2025 年 11 月 7 日上线。"],["music","进阶","跨作品时间线、创作表达与公开采访","《此生不换》的上线日期是哪一天？",["2025年8月6日","2025年7月6日","2025年9月7日","2025年10月18日"],0,"工作室于2025年8月5日发布预告，注明歌曲于8月6日上线。"],["first","进阶","跨作品时间线、创作表达与公开采访","梓渝小时候印象最深刻的童话故事是哪一个？",["《白雪公主》","《灰姑娘》","《莴苣姑娘》","《睡美人》"],2,"小时候印象最深刻的童话是《莴苣姑娘》，也让他对莴苣产生了强烈好奇。"],["first","进阶","跨作品时间线、创作表达与公开采访","梓渝在专访中提到，自己来到北京后曾经历怎样的心境？",["迷茫、没有方向，后来逐渐坚定","从未感到不适应","立刻决定离开北京","只专注于旅行"],0,"专访回忆了他刚到北京时的迷茫，以及后来逐渐坚定前行的变化。"],["stage","进阶","跨作品时间线、创作表达与公开采访","梓渝回忆第一次演唱《拥抱你的我》时，看到大家跟着自己一起唱，产生了怎样的感受？",["想起了过去的练习生活","心跳漏半拍，感动得差点在台上哭出来","因为紧张而忘记歌词","感到意外，没有预料到大家会合唱"],1,"《时装男士》专访中他提到第一次唱这首歌时，大家跟上来，那种心跳漏半拍的感动很强，自己差点忍不住哭出来。"],["yuni","进阶","跨作品时间线、创作表达与公开采访","梓渝提到《贰拾肆》放在专辑里，也是送给谁的一份礼物？",["歌迷","节目导师","剧组工作人员","家乡学校"],0,"专访中他说这首歌不仅是给自己的，也是给歌迷的一份礼物。"],["first","进阶","跨作品时间线、创作表达与公开采访","《时装男士》采访中梓渝提到，自己在北京生活的那段日子里，曾经特别喜欢看哪部作品？",["《指环王》","《哈利·波特》","《暮光之城》","《小王子》"],1,"“他回忆自己以前特别喜欢看《哈利·波特》，找个位置坐下就看，反复看过好几遍。”"],["first","进阶","跨作品时间线、创作表达与公开采访","梓渝在《时装男士》采访中提到，自己通过什么方式，逐渐从解约后的消沉状态中走出来？",["重新参加选秀","去打工","离开北京旅行","暂停所有工作"],1,"“他表示，后来去打工，才逐渐从那段消沉的日子里走出来。”"],["first","进阶","跨作品时间线、创作表达与公开采访","梓渝小时候因为《莴苣姑娘》的故事，对什么食物产生了强烈好奇？",["胡萝卜","莴苣","菠菜","西兰花"],1,"“我小时候不爱吃蔬菜，但故事里反复出现莴苣，让我对它产生了一种强烈的好奇。”抗拒，但又想知道它到底是什么味道。莴苣、莴苣、莴苣——反复出现，像一个小小的咒语。以至于现在每次看到莴苣，梓渝都会想起那个长发公主，想起那个偷莴苣的丈夫，想起小时候的好奇心。"],["music","进阶","跨作品时间线、创作表达与公开采访","梓渝在采访中提到，自己最喜欢同名专辑中的哪首歌？",["《贰拾肆》","《游向陆地的鱼》","《渝人码头》","《Run it》"],0,"新京报专访中，梓渝明确说个人偏爱《贰拾肆》。"],["music","进阶","跨作品时间线、创作表达与公开采访","以下哪组歌曲全部出现在梓渝个人同名专辑《梓渝》的曲目列表中？",["《贰拾肆》《游向陆地的鱼》《Run it》","《故乡月》《不回头的人》《Too Deep》","《不渝》《渝人码头》《贰拾肆》","《致亲爱的自己》《雨后晴天》《宇宙游乐园》"],0,"官方粉丝信息站曲目列表包含《贰拾肆》《游向陆地的鱼》《Run it》。"],["works","进阶","深度采访、粉丝文化与综合挑战","梓渝认为自己现在与小时候相比，在哪方面发生了变化？",["变得不再喜欢音乐","表达欲比以前更旺盛","变得更加急躁","不再喜欢与人交流"],1,"时尚COSMO专访道，现在的梓渝，沉稳了许多，尽管他觉得自己骨子里还是内向的，但更愿意表达了。“表达欲比之前旺盛了，表达就有可能被误解，但我还是希望自己能真实一点。”"],["first","骨灰","深度采访、粉丝文化与综合挑战","小时候老师让同学们上台讲笑话，梓渝上台后出现了什么情况？",["忘记了提前准备的笑话","笑场无法继续","腿一直发抖，紧张得难以表达","临时换成唱歌"],2,"时尚COSMO专访道，梓渝记得，小时候的自己非常内向。内向到什么程度呢？老师让每个同学上台讲笑话。轮到梓渝了，他走上讲台，腿就开始抖。笑话是他提前准备好的，每个字都记得，可嘴巴像不听使唤。讲的时候，“特别紧张，腿一直抖，笑话也不好笑了”。回忆时，梓渝自己先笑了起来。"],["music","骨灰","深度采访、粉丝文化与综合挑战","梓渝在专访中提到，自己19岁生日会上翻唱的歌曲是哪一首？",["《十九岁》","《二十岁》","《少年》","《不染》"],0,"专访中提到他在19岁生日会上翻唱黄子韬的《十九岁》。"],["music","骨灰","深度采访、粉丝文化与综合挑战","梓渝在专访中提到，在19岁生日会上翻唱黄子韬的《十九岁》时在想，如果有一天能拥有一首属于自己的什么曲时，应该很酷的。",["应援曲","生日曲","专属曲","特别曲"],1,"他当时想的是，如果有一天能拥有一首属于自己的生日曲，应该很酷。"],["music","骨灰","深度采访、粉丝文化与综合挑战","梓渝在专辑叙事中，把《游向陆地的鱼》与《时间漫步》放在怎样的成长阶段？",["启程阶段","困顿拉扯阶段","最终抵达阶段","回顾童年阶段"],0,"专访将两首歌与刚启程、面对未知前路的心态联系起来。"],["music","骨灰","深度采访、粉丝文化与综合挑战","梓渝在专访中把专辑《梓渝》比作什么？",["一扇在音乐里交出的自我之门","一张城市地图","一场舞台竞赛","一本旅行攻略"],0,"他将专辑形容为“梓渝在音乐里交出自己的一扇门”。"],["first","骨灰","深度采访、粉丝文化与综合挑战","梓渝小时候生活在连云港时，家门口有一片什么花田？",["向日葵花田","油菜花田","郁金香花田","菊花田"],1,"时尚COSMO采访提到，小时候梓渝家门口有一片油菜花田，但他当时花粉过敏。"],["daily","骨灰","深度采访、粉丝文化与综合挑战","梓渝在采访中提到，抱着小十一时，它最喜欢做什么？",["用头蹭人的脸","用两只爪子抱住人的手臂","立刻跳到地上","趴在人肩膀上睡觉"],1,"时尚COSMO采访,梓渝提到小十一喜欢拥抱，会用两只爪子圈着人的胳膊，让人拿不开手。（嘻嘻 vlog里面也显而易见）"],["daily","骨灰","深度采访、粉丝文化与综合挑战","梓渝在果园采摘时，曾经一边摘一边吃什么水果？",["苹果和梨","葡萄和橙子","蓝莓和草莓","樱桃和桃子"],2,"错误的小渝vlog见~"],["first","骨灰","深度采访、粉丝文化与综合挑战","梓渝在采访中提到，自己曾经去过哪个国家，并坐在礁石上看海？",["马尔代夫","斯里兰卡","泰国","新加坡"],1,"这个看谁敢错哈 孩子好不容易出一次国"],["daily","骨灰","深度采访、粉丝文化与综合挑战","梓渝在一段采访相关公开视频介绍中，提到未来想问30岁自己的问题时，涉及哪两只宠物？",["大鱼和小十一","大鱼和小七","小十一和团子","团子和ToTo"],0,"公开视频的粉丝站英文字幕介绍提到，他开玩笑想知道宠物Big Fish和Little Eleven是否长胖。"],["yuni","骨灰","深度采访、粉丝文化与综合挑战","下列哪一项公益梓渝目前还未参与过？",["捐赠小鱼爱心图书室","建造海洋生态保护基地","捐赠音乐教室","探访听障儿童康复机构"],1,"有机会能帮助到别人那就做——捐赠小鱼爱心图书室、去养老院、探访听障儿童康复机构、捐赠音乐教室、发布《恒星》……“这个东西很简单，有机会有条件就不用问为什么，能做的话就尽量去做。”"],["works","骨灰","深度采访、粉丝文化与综合挑战","梓渝在专访中谈到输入法把“渝”替换为“瑜”，他现在对这类小细节的态度是？",["已经不太在意","非常介意并要求更名","因此更改了艺名","从不使用输入法"],0,"专访中他表示现在已经不在意这些小细节。"],["music","骨灰","深度采访、粉丝文化与综合挑战","梓渝在专访中说，歌曲《贰拾肆》也是送给歌迷的礼物。它最初对应的是他哪一个愿望？",["拥有一首属于自己的生日曲","拥有一首影视主题曲","为组合写一首出道曲","举办一场生日音乐节"],0,"专访中他提到年轻时希望有一天能拥有一首属于自己的生日曲。"],["stage","骨灰","深度采访、粉丝文化与综合挑战","梓渝在采访相关公开视频介绍中，谈及第一次登上音乐节舞台时，紧张到什么表现？",["腿发抖","忘记歌词","提前离场","无法听见音乐"],0,"新浪娱乐采访视频介绍提到，他第一次登上音乐节舞台时紧张到腿抖。"],["yuni","骨灰","深度采访、粉丝文化与综合挑战","梓渝在养老院帮助一位奶奶做了什么？",["陪她散步","帮她分药","教她使用手机","陪她唱歌"],1,"他记得，在听障儿童康复机构，小朋友热情地拉着他的手喊“哥哥”，一起画画、拼图、体验课间娱乐。在养老院，他帮一位奶奶分药，感叹一个人一天要吃那么多次药，但奶奶并不觉得难过，反而很热爱生活，学琴棋书画，像回到学生时代分小组一样。“我甚至觉得他们比很多人更热爱生活。”"],["stage","骨灰","梓渝与YUNI的羁绊","澳门站第一首歌曲是什么？",["《萤火星球》","《RUN IT》","《不渝》","《游向陆地的鱼》"],0,"澳门银河综艺馆的小星河 我们未来一定可以再见面"],["daily","骨灰","梓渝与YUNI的羁绊","在带大鱼去医院的VLOG里，梓渝担心的一个问题是什么？",["猫咪不肯吃饭","猫咪会不会记恨自己","猫咪会不会不认识医院","猫咪会不会弄坏航空箱"],1,"答案是「猫咪会不会记恨自己」。这是粉丝们一起记下的小细节。"],["daily","骨灰","梓渝与YUNI的羁绊","2026年12月6日，梓渝本人微博分享了什么？",["海边日落","厚厚的初雪","猫咪生日","新舞台排练"],1,"小渝微博 “带你们看厚厚的初雪”。"],["stage","骨灰","梓渝与YUNI的羁绊","2026年11月13日澳门站，随机舞蹈环节出现了哪三首歌？",["Let me know、表白、护花使者","Holymoly、Let me know、红日","表白、Savage Love、红日","Holymoly、护花使者、Savage Love"],0,"答案是「Let me know、表白、护花使者」。这是粉丝们一起记下的小细节。"],["stage","骨灰","梓渝与YUNI的羁绊","澳门站中，梓渝在《小宇》演唱时，曾将歌词中的想念对象改成什么？",["大鱼","YUNI","小十一","自己"],1,"“至少想念的人是YUNI~~~”"],["stage","骨灰","梓渝与YUNI的羁绊","澳门站中，梓渝用什么颜色的花回应粉丝的应援花束？",["红色玫瑰","白色百合","蓝色郁金香","粉色满天星"],2,"蓝色的花，蓝色的酒，蓝色的一切~"],["music","骨灰","梓渝与YUNI的羁绊","关于黑胶版本，梓渝在直播中透露了什么信息？",["黑胶不包含歌曲","黑胶与CD有完全不同的写真","黑胶只有一首歌","黑胶没有实体包装"],1,"答案是「黑胶与CD有完全不同的写真」。这是粉丝们一起记下的小细节。"],["daily","骨灰","梓渝与YUNI的羁绊","2026年12月8日，梓渝发布的“非正式跨年派对”动态，用哪两个元素表达？",["🍰＋🎤","🍕＋🎵","☕＋📖","🎂＋🎬"],0,"答案是「🍰＋🎤」。这是粉丝们一起记下的小细节。"],["daily","骨灰","梓渝与YUNI的羁绊","《渝制朋友圈》第二回的主题是什么？",["魔性神曲洗脑此小鱼，魔性舞蹈打开舒适区","小鱼初体验，挑战极限运动","大鱼小十一的日常","小渝的美食探店之旅"],0,"哈哈哈小猫麦克风名场面"],["daily","骨灰","梓渝与YUNI的羁绊","《渝制朋友圈》第七回中，大鱼和小十一在安装猫爬架时扮演了什么角色？",["设计师","监工","摄影师","搬运工"],1,"第七回 “贴喵联大鱼小十一变监工，忆往昔安装猫爬架惹笑料”"],["yuni","进阶","梓渝商务知多少","梓渝曾担任哪个营养健康品牌的纯净代言人？",["五谷磨房","活力维他命 VitaYoung","科颜氏","妮维雅"],1,"答案是「活力维他命 VitaYoung」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","2025年10月，梓渝担任了哪个服装品牌的品牌先锋代言人？",["有棵树","范趣町","鸭鸭 YAYA","网易严选"],2,"答案是「鸭鸭 YAYA」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","梓渝与百度地图的合作身份是什么？",["全球品牌代言人","臻品语音品牌代言人","青春大使","品牌先锋代言人"],1,"答案是「臻品语音品牌代言人」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","以下哪个品牌属于护肤品领域，梓渝曾担任其品牌青春代言人？",["usmile","鸭鸭","科颜氏 Kiehl's","施洛华眼镜"],2,"答案是「科颜氏 Kiehl's」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","梓渝曾担任哪个口腔护理品牌的品牌代言人？",["usmile 笑容加","妮维雅","Charlotte Tilbury","五谷磨房"],0,"答案是「usmile 笑容加」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","梓渝于2026年3月担任Charlotte Tilbury的什么身份？",["全球品牌代言人","大中华区底妆代言人","品牌青春大使","品牌挚友"],1,"答案是「大中华区底妆代言人」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","2026年6月，梓渝官宣成为哪个品牌的品牌代言人？",["五谷磨房","有棵树","妮维雅","百度地图"],0,"答案是「五谷磨房」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","2025年10月，梓渝担任QQ音乐什么身份？",["全球品牌代言人","20周年青春大使","品牌先锋代言人","臻品语音品牌代言人"],1,"答案是「20周年青春大使」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","以下哪一个品牌曾两次出现在梓渝的商务汇总中，且后一次合作身份升级为全球代言人？",["网易严选","鸭鸭","科颜氏","活力维他命"],0,"答案是「网易严选」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","梓渝于2026年9月12日官宣担任哪个品牌的亚太区品牌代言人？",["有棵树","妮维雅","五谷磨房","施洛华眼镜"],1,"答案是「妮维雅」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","2026年9月24日，有棵树官宣梓渝担任什么身份？",["品牌青春代言人","全球品牌代言人","品牌挚友","品牌活动嘉宾"],1,"答案是「全球品牌代言人」。这是粉丝们一起记下的小细节。"],["works","进阶","梓渝商务知多少","梓渝在2025年8月登上的《风度》是哪一本杂志？",["Men's Uno","L'OFFICIEL HOMMES","Esquire","COSMO"],0,"答案是「Men's Uno」。这是粉丝们一起记下的小细节。"],["works","进阶","梓渝商务知多少","2025年9月，梓渝登上了哪本杂志的金九刊？",["《风度》","《时装男士》","《时尚先生》","《时尚COSMO》"],1,"答案是「《时装男士》」。这是粉丝们一起记下的小细节。"],["works","进阶","梓渝商务知多少","梓渝登上的《时尚先生》对应哪个重要刊期？",["金九刊","银十刊","开年刊","年终刊"],1,"答案是「银十刊」。这是粉丝们一起记下的小细节。"],["works","进阶","梓渝商务知多少","时装男士》金九刊的封面合作品牌与哪个品牌有关？",["Dior","Loewe","Chanel","Gucci"],0,"答案是「Dior」。这是粉丝们一起记下的小细节。"],["works","进阶","梓渝商务知多少","2026年，梓渝首次登上哪本五大女刊的封面？",["《时尚COSMO》","《ELLE》","《VOGUE》","《嘉人》"],0,"答案是「《时尚COSMO》」。这是粉丝们一起记下的小细节。"],["yuni","进阶","梓渝商务知多少","2026年3月，梓渝与Charlotte Tilbury合作的核心新品是哪一款？",["小金盘粉饼","小银盘粉饼","微光粉气垫","超磨瓶粉底液"],1,"答案是「小银盘粉饼」。这是粉丝们一起记下的小细节。"],["daily","进阶","梓渝知多少","2026年5月21日，梓渝在个人微博分享过哪项生活进展？",["驾驶证","护照","毕业证","健身证书"],0,"答案是「驾驶证」。这是粉丝们一起记下的小细节。"],["daily","进阶","梓渝商务知多少","在端午节微博的评论互动中，梓渝提到自己小时候最喜欢哪种粽子？",["肉粽","蛋黄粽","白粽里面放蜜枣","豆沙粽"],2,"答案是「白粽里面放蜜枣」。这是粉丝们一起记下的小细节。"],["yuni","进阶","YUNI的爱","2026年生日应援企划中，粉丝发布的原创应援曲名称是什么？",["《与你》","《不渝》","《星渝》","《小鱼》"],0,"答案是「《与你》」。这是粉丝们一起记下的小细节。"],["yuni","进阶","YUNI的爱","2026年生日应援中，哪座城市出现了鱼灯夜游会企划？",["南京","黄山徽州","天津","常州"],1,"答案是「黄山徽州」。这是粉丝们一起记下的小细节。"],["yuni","进阶","YUNI的爱","026年生日应援中，粉丝曾在连云港投放哪种公共交通相关宣传？",["BRT公交站牌","地铁车厢内屏","高铁驾驶室","出租车顶灯"],0,"答案是「BRT公交站牌」。这是粉丝们一起记下的小细节。"],["yuni","进阶","YUNI的爱","2026年生日应援整理中，连云港主题公交车数量是多少辆？",["6辆","12辆","24辆","50辆"],1,"答案是「12辆」。这是粉丝们一起记下的小细节。"],["yuni","进阶","YUNI的爱","2026年生日应援中，粉丝曾在香港安排哪种交通工具主题应援？",["主题叮叮车","主题轮渡","主题缆车","主题观光巴士"],0,"答案是「主题叮叮车」。这是粉丝们一起记下的小细节。"]];
+
+var BUCKETS = [
+["first","初识与成长",4],["music","音乐与专辑",4],["stage","舞台与巡演",4],
+["works","作品与采访",4],["daily","日常与朋友圈",4],["yuni","YUNI与荣光",4]
+];
+var CAT_NAME = {};
+BUCKETS.forEach(function(b){CAT_NAME[b[0]]=b[1];});
+var LEVELS = [
+{lv:6,min:23,max:24,title:"骨灰级YUNI",words:"几乎每一站你都在。舞台、歌曲和日常，你都记得清清楚楚——这份喜欢，藏不住啦。"},
+{lv:5,min:20,max:22,title:"资深小渝饲养员",words:"陪他走过这么多站，连他的小习惯都记得清清楚楚。资深饲养员的功力，藏不住啦——只差一点点就全对了。"},
+{lv:4,min:16,max:19,title:"知渝小能手",words:"舞台、歌曲和日常，你都摸得门儿清。那些一起走过的日子，你记得大半。"},
+{lv:3,min:11,max:15,title:"渝制朋友圈常客",words:"朋友圈没少刷，日常都眼熟。再多陪他走几站，下一局会更厉害。"},
+{lv:2,min:6,max:10,title:"初入渝海",words:"已经游进这片海啦。慢慢来，不着急，好听的歌和好看的舞台都在前面等你。"},
+{lv:1,min:0,max:5,title:"路过小鱼塘",words:"路过也是一种缘分。听一首《游向陆地的鱼》，说不定就想留下来了。"}
+];
+function levelFor(score){
+for(var i=0;i<LEVELS.length;i++){if(score>=LEVELS[i].min)return LEVELS[i];}
+return LEVELS[LEVELS.length-1];
+}
+function nextLevel(score){
+var cur=levelFor(score);
+if(cur.lv>=6)return null;
+return LEVELS.filter(function(l){return l.lv===cur.lv+1;})[0];
+}
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pickRound(){
+var pools={};
+BUCKETS.forEach(function(b){pools[b[0]]=BANK.filter(function(q){return q[0]===b[0];});});
+var best=null,bestScore=1e9;
+for(var t=0;t<4000;t++){
+var sel=[];
+BUCKETS.forEach(function(b){sel=sel.concat(shuffle(pools[b[0]]).slice(0,b[2]));});
+var c={"入门":0,"进阶":0,"骨灰":0};
+sel.forEach(function(q){c[q[1]]++;});
+var score=Math.abs(c["入门"]-7)+Math.abs(c["进阶"]-11)+Math.abs(c["骨灰"]-6);
+if(score<bestScore){bestScore=score;best=sel;if(score===0)break;}
+}
+/* 难度爬坡：入门热身 → 进阶 → 骨灰冲刺，段内随机 */
+var rank={"入门":0,"进阶":1,"骨灰":2};
+var bands=[[],[],[]];
+shuffle(best).forEach(function(q){bands[rank[q[1]]].push(q);});
+return bands[0].concat(bands[1],bands[2]);
+}
+
+var $=function(id){return document.getElementById(id);};
+var state={qs:[],idx:0,score:0,answers:[],optsCache:[],start:0,timer:null,elapsed:0,streak:0,bestStreak:0};
+var sessionBest=null; /* 仅本轮会话内存，不保存到服务器 */
+
+/* ---------- 音效：WebAudio 现场合成，无外部音频文件、无语音 ---------- */
+var soundOn=true;
+try{soundOn=localStorage.getItem("yuni-quiz-sound")!=="off";}catch(e){}
+var audioCtx=null,masterGain=null;
+function ensureAudio(){
+if(!soundOn)return null;
+try{
+if(!audioCtx){
+var AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return null;
+audioCtx=new AC();
+var comp=audioCtx.createDynamicsCompressor();
+comp.threshold.value=-24;comp.ratio.value=6;
+comp.connect(audioCtx.destination);
+masterGain=audioCtx.createGain();masterGain.gain.value=0.9;
+var lp=audioCtx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5600;lp.Q.value=0.4;
+masterGain.connect(lp);lp.connect(comp);
+/* 一点点梦幻回声，像星光落在水面上 */
+var delay=audioCtx.createDelay(1);delay.delayTime.value=0.17;
+var fb=audioCtx.createGain();fb.gain.value=0.22;
+var wet=audioCtx.createGain();wet.gain.value=0.16;
+var dlp=audioCtx.createBiquadFilter();dlp.type="lowpass";dlp.frequency.value=3200;
+masterGain.connect(delay);delay.connect(dlp);dlp.connect(fb);fb.connect(delay);
+dlp.connect(wet);wet.connect(comp);
+}
+if(audioCtx.state==="suspended")audioCtx.resume();
+return audioCtx;
+}catch(e){return null;}
+}
+function tone(freq,at,dur,peak,type,glideTo,shimmer){
+var ctx=ensureAudio();if(!ctx)return;
+var t0=ctx.currentTime+0.01+(at||0);
+function voice(f,g){
+var o=ctx.createOscillator(),gn=ctx.createGain();
+o.type=type||"sine";o.frequency.setValueAtTime(f,t0);
+if(glideTo)o.frequency.exponentialRampToValueAtTime(glideTo,t0+dur);
+gn.gain.setValueAtTime(0.0001,t0);
+gn.gain.exponentialRampToValueAtTime(g,t0+0.012);
+gn.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+o.connect(gn);gn.connect(masterGain);
+o.start(t0);o.stop(t0+dur+0.05);
+}
+voice(freq,peak);
+if(shimmer)voice(freq*2,peak*0.32);
+}
+function bubble(at,from,to,peak){tone(from,at||0,0.11,peak||0.04,"sine",to,false);}
+function sfxClick(){bubble(0,540,820,0.035);tone(1175,0,0.06,0.016,"triangle");}
+function sfxCorrect(){
+bubble(0,660,990,0.03);
+[784,988,1175].forEach(function(f,i){tone(f,i*0.07,0.38,0.065,"sine",null,true);});
+}
+function sfxWrong(){
+tone(262,0,0.3,0.055,"triangle",196,false);
+tone(131,0,0.32,0.04,"sine",98,false);
+}
+function sfxStreak(n,at){
+var lift=Math.pow(2,Math.min(Math.max(n-3,0),5)/12);
+[1047,1319,1568,2093].forEach(function(f,i){
+tone(f*lift,(at||0)+i*0.055,0.32,0.05,"sine",null,true);
+});
+}
+function sfxLevelUp(at){
+at=at||0;
+bubble(at,520,1040,0.04);
+[523,659,784,1047,1319].forEach(function(f,i){
+tone(f,at+i*0.09,0.55,0.07,"sine",null,true);
+});
+tone(262,at,0.9,0.035,"sine");tone(392,at,0.9,0.03,"sine");
+}
+function sfxResult(lv){
+var scale=[523,587,659,784,880,1047,1175,1319];
+var count=Math.min(4+lv,8);
+bubble(0.15,520,1040,0.04);
+for(var i=0;i<count;i++)tone(scale[i],0.15+i*0.1,0.6,0.065,"sine",null,true);
+var end=0.15+count*0.1;
+[523,659,784,1047].forEach(function(f){tone(f,end,1.1,0.045,"sine",null,true);});
+if(lv>=6){
+tone(1568,end+0.12,0.7,0.05,"sine",null,true);
+tone(2093,end+0.24,0.8,0.045,"sine",null,true);
+}
+}
+function updateSoundBtn(){
+var b=$("btn-sound");if(!b)return;
+b.setAttribute("aria-pressed",soundOn?"true":"false");
+b.setAttribute("aria-label",soundOn?"音效已开启，点击关闭":"音效已关闭，点击开启");
+b.title=soundOn?"关闭音效":"开启音效";
+$("sound-label").textContent=soundOn?"音效开":"音效关";
+}
+$("btn-sound").addEventListener("click",function(){
+soundOn=!soundOn;
+try{localStorage.setItem("yuni-quiz-sound",soundOn?"on":"off");}catch(e){}
+updateSoundBtn();
+if(soundOn){
+ensureAudio();
+bubble(0,660,990,0.04);tone(1175,0.07,0.35,0.055,"sine",null,true);
+}
+});
+updateSoundBtn();
+/* 浏览器不允许自动播放：第一次点击/按键后才初始化音频 */
+document.addEventListener("pointerdown",function(){ensureAudio();},{passive:true});
+document.addEventListener("keydown",function(){ensureAudio();});
+document.addEventListener("click",function(e){
+var t=e.target;
+var btn=t&&t.closest?t.closest("button"):null;
+if(!btn||btn.disabled)return;
+if(btn.classList.contains("opt")||btn.id==="btn-sound")return;
+if(btn.id==="btn-next"&&state.idx>=23)return; /* 结果页庆祝琶音接管 */
+sfxClick();
+});
+function updateLive(){
+$("live-streak").textContent="连对 "+state.streak+" ✦";
+var nx=nextLevel(state.score);
+$("live-next").textContent=nx?
+("已答对 "+state.score+" 题 · 距 Lv."+nx.lv+"「"+nx.title+"」还差 "+(nx.min-state.score)+" 题"):
+("已答对 "+state.score+" 题 · 已达 Lv.6 门槛，守住它！");
+}
+
+function show(id){
+["view-home","view-quiz","view-result"].forEach(function(v){$(v).classList.toggle("active",v===id);});
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+
+/* 匿名使用统计：开始/完成各上报一次，失败不影响游戏 */
+var statsReported={start:false,complete:false};
+function reportStat(name,hash){
+try{
+if(typeof LA!=="undefined"&&LA&&typeof LA.track==="function")LA.track(name);
+}catch(e){}
+try{history.replaceState(null,"",hash);}catch(e){}
+}
+function reportOnce(key,name,hash){
+if(statsReported[key])return;
+statsReported[key]=true;
+reportStat(name,hash);
+}
+
+function startGame(){
+statsReported.start=false;statsReported.complete=false;
+state.qs=pickRound();state.idx=0;state.score=0;state.answers=[];state.optsCache=[];state.streak=0;state.bestStreak=0;
+state.start=Date.now();state.elapsed=0;
+clearInterval(state.timer);
+state.timer=setInterval(function(){
+state.elapsed=Math.floor((Date.now()-state.start)/1000);
+$("timer").textContent=fmt(state.elapsed);
+},500);
+$("timer").textContent="0:00";
+show("view-quiz");
+renderQ();
+reportOnce("start","quiz_start","#start");
+}
+
+function showFeedback(q,record){
+var fb=$("feedback");
+fb.className="feedback show "+(record.right?"ok":"no");
+fb.innerHTML='<b class="head">'+(record.right?"答对啦 ✦":"差一点点")+"</b>"+
+(record.right?"":'正确答案是「'+record.correct+'」。<br>')+
+"<span></span>";
+fb.querySelector("span").textContent=q[6];
+}
+
+function renderQ(){
+var q=state.qs[state.idx];
+var record=state.answers[state.idx]||null; /* 已答过 = 回看，只读 */
+$("q-now").textContent=state.idx+1;
+$("progress-bar").style.width=((state.idx+(record?1:0))/24*100)+"%";
+$("chip-cat").textContent=CAT_NAME[q[0]]+" · "+q[2];
+updateLive();
+var d=$("chip-diff");d.textContent=q[1]+"题";d.className="chip diff-"+q[1];
+$("q-text").textContent=q[3];
+$("score-now").textContent="已答对 "+state.score+" 题";
+$("btn-prev").disabled=state.idx===0;
+$("btn-next").className="btn btn-primary btn-next"+(record?" show":"");
+$("btn-next").textContent=state.idx===23?"看结果 →":"下一题 →";
+if(record)showFeedback(q,record);
+else{var fb=$("feedback");fb.className="feedback";fb.innerHTML="";}
+
+/* 每题的选项顺序只洗一次，存下来：回看和返回进度时原样还原 */
+if(!state.optsCache[state.idx]){
+state.optsCache[state.idx]=shuffle(q[4].map(function(text,i){return{text:text,correct:i===q[5]};}));
+}
+var opts=state.optsCache[state.idx];
+var box=$("opts");box.innerHTML="";
+opts.forEach(function(o,i){
+var b=document.createElement("button");
+b.className="opt";b.type="button";
+b.innerHTML='<span class="key">'+"ABCD"[i]+'</span><span></span>';
+b.children[1].textContent=o.text;
+if(record){
+b.disabled=true;
+if(o.correct)b.classList.add("correct");
+else if(i===record.chosenIdx)b.classList.add("wrong");
+else b.classList.add("dim");
+}else{
+b.addEventListener("click",function(){answer(q,o,i,b,box);});
+}
+box.appendChild(b);
+});
+}
+
+function answer(q,chosen,chosenIdx,btn,box){
+if(state.answers[state.idx])return; /* 已答过的不再计分，回看不能改答案 */
+var correctText=q[4][q[5]];
+var isRight=chosen.correct;
+var prevLv=levelFor(state.score).lv;
+if(isRight){state.score++;state.streak++;if(state.streak>state.bestStreak)state.bestStreak=state.streak;}
+else state.streak=0;
+updateLive();
+if(isRight){
+burstAt(btn);
+sfxCorrect();
+if(levelFor(state.score).lv>prevLv)sfxLevelUp(0.28);
+else if(state.streak>=3)sfxStreak(state.streak,0.24);
+}else sfxWrong();
+var record={q:q,chosen:chosen.text,chosenIdx:chosenIdx,correct:correctText,right:isRight};
+state.answers[state.idx]=record;
+var opts=state.optsCache[state.idx];
+Array.prototype.forEach.call(box.children,function(b,j){
+b.disabled=true;
+if(opts[j].correct)b.classList.add("correct");
+else if(j===chosenIdx)b.classList.add("wrong");
+else b.classList.add("dim");
+});
+$("score-now").textContent="已答对 "+state.score+" 题";
+$("progress-bar").style.width=((state.idx+1)/24*100)+"%";
+showFeedback(q,record);
+$("btn-next").classList.add("show");
+$("btn-next").focus({preventScroll:true});
+}
+
+function finish(){
+clearInterval(state.timer);
+state.elapsed=Math.floor((Date.now()-state.start)/1000);
+var score=state.score,pct=Math.round(score/24*100);
+var lv=levelFor(score);
+$("r-score").textContent=score;
+$("r-badge-lv").textContent="Lv."+lv.lv;
+$("r-level").textContent=lv.title;
+$("r-words").textContent=lv.words;
+$("r-pct").textContent=pct+"%";
+$("r-time").textContent=fmt(state.elapsed);
+$("r-wrong").textContent=24-score;
+$("r-streak").textContent=state.bestStreak;
+var prog=$("r-lv-progress"),labs=$("r-lv-labels");
+prog.innerHTML="";labs.innerHTML="";
+[1,2,3,4,5,6].forEach(function(n){
+var seg=document.createElement("span");
+seg.className="lv-seg"+(n<=lv.lv?" on":"");prog.appendChild(seg);
+var lab=document.createElement("span");
+lab.textContent="Lv."+n;if(n===lv.lv)lab.className="cur";labs.appendChild(lab);
+});
+var nx=nextLevel(score);
+$("r-next-hint").textContent=nx?
+("再答对 "+(nx.min-score)+" 题，就能升到 Lv."+nx.lv+"「"+nx.title+"」——下一局冲一冲！"):
+("已登顶 Lv.6，这份「骨灰级YUNI」的称号，守住它！");
+if(!sessionBest||score>sessionBest.score)sessionBest={score:score,lv:lv.lv,title:lv.title};
+$("r-session-best").textContent="本轮最高：Lv."+sessionBest.lv+"「"+sessionBest.title+"」（答对 "+sessionBest.score+" 题）· 再来一局，冲更高等级";
+var ring=$("ring-fg");
+ring.style.transition="none";ring.style.strokeDashoffset=465;
+requestAnimationFrame(function(){requestAnimationFrame(function(){
+ring.style.transition="stroke-dashoffset 1s ease";
+ring.style.strokeDashoffset=465*(1-score/24);
+});});
+
+var bars=$("r-bars");bars.innerHTML="";
+BUCKETS.forEach(function(b){
+var mine=state.answers.filter(function(a){return a.q[0]===b[0];});
+var ok=mine.filter(function(a){return a.right;}).length;
+var row=document.createElement("div");row.className="bar-row";
+row.innerHTML="<span></span><span class='bar-track'><i style='width:"+(mine.length?ok/mine.length*100:0)+"%'></i></span><span class='n'>"+ok+" / "+mine.length+"</span>";
+row.children[0].textContent=b[1];
+bars.appendChild(row);
+});
+
+var rev=$("r-review");rev.innerHTML="";
+var wrong=state.answers.filter(function(a){return!a.right;});
+if(!wrong.length){
+rev.innerHTML='<div class="allright">全对！24 道题一道没错 ✦<br>这片海，你比谁都熟。</div>';
+}else{
+wrong.forEach(function(a){
+var d=document.createElement("div");d.className="rev";
+d.innerHTML='<div class="rq"></div>'+
+'<div>你选了：<span class="mine"></span>　正确答案：<span class="right"></span></div>'+
+'<div class="why"></div>';
+d.querySelector(".rq").textContent=""+a.q[3];
+d.querySelector(".mine").textContent=a.chosen;
+d.querySelector(".right").textContent=a.correct;
+d.querySelector(".why").textContent=a.q[6];
+rev.appendChild(d);
+});
+}
+show("view-result");
+reportOnce("complete","quiz_complete","#complete");
+launchFireworks(lv.lv>=5?5:3);
+setTimeout(function(){launchFireworks(2);},650);
+sfxResult(lv.lv);
+state.level=lv.title;state.lv=lv.lv;state.pct=pct;
+}
+
+var toastTimer=null;
+function toast(msg){
+var t=$("toast");t.textContent=msg;t.classList.add("show");
+clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
+}
+
+$("btn-start").addEventListener("click",startGame);
+$("btn-again").addEventListener("click",startGame);
+$("btn-prev").addEventListener("click",function(){
+if(state.idx>0){
+state.idx--;renderQ();
+if(state.idx===0)$("btn-next").focus({preventScroll:true});
+}
+});
+$("btn-next").addEventListener("click",function(){
+if(!state.answers[state.idx])return; /* 没答完不能往前跳 */
+if(state.idx<23){
+state.idx++;renderQ();
+if(!state.answers[state.idx])$("btn-prev").focus({preventScroll:true});
+}
+else finish();
+});
+$("btn-how").addEventListener("click",function(){$("modal-how").classList.add("open");});
+$("btn-how-close").addEventListener("click",function(){$("modal-how").classList.remove("open");});
+$("modal-how").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open");});
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape")$("modal-how").classList.remove("open");
+});
+$("btn-copy").addEventListener("click",function(){
+var text="《渝知多少 / YUNI QUIZ》\n关于梓渝，我答对了 "+state.score+" / 24 题（"+state.pct+"%），用时 "+fmt(state.elapsed)+"，等级 Lv."+state.lv+"「"+state.level+"」。\n圣诞快乐，跨年也一起游向新一年 ✦ 微博之夜投票进行中，记得去微博 App 为梓渝投票。\n你也来测测，你知多少？";
+function done(){toast("成绩文案已复制，去分享吧 ✦");}
+function fallback(){
+var ta=document.createElement("textarea");
+ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");done();}
+catch(e){toast("复制失败，长按选中手动复制吧");}
+document.body.removeChild(ta);
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done,fallback);
+}else fallback();
+});
+
+/* ---------- 圣诞雪花 / 星光 / 跨年烟花（轻量 canvas，尊重减少动效） ---------- */
+var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var snowCtx=null,snowFlakes=[],snowW=0,snowH=0,fireworks=[];
+function sizeSnow(){
+var c=$("snow");if(!c)return;
+var dpr=Math.min(window.devicePixelRatio||1,2);
+snowW=window.innerWidth;snowH=window.innerHeight;
+c.width=snowW*dpr;c.height=snowH*dpr;
+snowCtx=c.getContext("2d");snowCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+function initSnow(){
+if(reducedMotion)return;
+sizeSnow();
+var n=snowW<640?42:80;
+snowFlakes=[];
+for(var i=0;i<n;i++)snowFlakes.push({x:Math.random()*snowW,y:Math.random()*snowH,r:1+Math.random()*2.6,s:.25+Math.random()*.7,ph:Math.random()*6.28,star:Math.random()<.18});
+requestAnimationFrame(snowLoop);
+}
+function snowLoop(t){
+if(!snowCtx)return;
+snowCtx.clearRect(0,0,snowW,snowH);
+snowFlakes.forEach(function(f){
+f.y+=f.s;f.x+=Math.sin(t/1600+f.ph)*.35;
+if(f.y>snowH+6){f.y=-6;f.x=Math.random()*snowW;}
+snowCtx.globalAlpha=f.star?.75:.55;
+snowCtx.fillStyle=f.star?"#ffd97a":"#ffffff";
+if(f.star){snowCtx.font=(f.r*5)+"px sans-serif";snowCtx.fillText("✦",f.x,f.y);}
+else{snowCtx.beginPath();snowCtx.arc(f.x,f.y,f.r,0,6.283);snowCtx.fill();}
+});
+fireworks=fireworks.filter(function(p){return p.life>0;});
+fireworks.forEach(function(p){
+p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life-=.012;
+snowCtx.globalAlpha=Math.max(p.life,0);
+snowCtx.fillStyle=p.color;
+snowCtx.beginPath();snowCtx.arc(p.x,p.y,p.r,0,6.283);snowCtx.fill();
+});
+snowCtx.globalAlpha=1;
+requestAnimationFrame(snowLoop);
+}
+function launchFireworks(count){
+if(reducedMotion||!snowCtx)return;
+var colors=["#666BCE","#18B7F6","#ffd97a","#ffffff","#9fd8f5"];
+for(var b=0;b<(count||3);b++){
+var cx=snowW*(.22+.56*Math.random()),cy=snowH*(.18+.3*Math.random());
+for(var i=0;i<42;i++){
+var a=Math.random()*6.283,v=1.2+Math.random()*3.2;
+fireworks.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-0.6,r:1.4+Math.random()*2,life:.9+Math.random()*.5,color:colors[i%colors.length]});
+}
+}
+}
+function burstAt(el){
+if(reducedMotion||!el)return;
+var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+var glyphs=["✦","❄","✧","·"],colors=["#666BCE","#18B7F6","#e8b93e","#7fb6e8"];
+for(var i=0;i<14;i++){
+var s=document.createElement("span");s.className="burst";s.textContent=glyphs[i%glyphs.length];
+s.style.color=colors[i%colors.length];s.style.left=cx+"px";s.style.top=cy+"px";
+document.body.appendChild(s);
+var a=Math.random()*6.283,dist=44+Math.random()*66;
+s.animate([{transform:"translate(-50%,-50%) scale(.7)",opacity:1},
+{transform:"translate(calc(-50% + "+(Math.cos(a)*dist)+"px),calc(-50% + "+(Math.sin(a)*dist-26)+"px)) scale(1.15) rotate(70deg)",opacity:0}],
+{duration:760+Math.random()*320,easing:"cubic-bezier(.17,.67,.35,1)"}).onfinish=(function(node){return function(){node.remove();};})(s);
+}
+}
+window.addEventListener("resize",function(){if(!reducedMotion)sizeSnow();});
+initSnow();
+Array.prototype.forEach.call(document.querySelectorAll(".bank-count"),function(el){el.textContent=BANK.length;});
+</script>
+</body>
+</html>
